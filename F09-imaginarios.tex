@@ -1,0 +1,113 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{09}{Números imaginarios puros}{Parte II · Conjuntos numéricos}
+  {Calcular potencias de $i$, simplificar raíces de números negativos y resolver $x^{2}+a^{2}=0$.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{La unidad imaginaria}
+\formula{i=\sqrt{-1}\qquad i^{2}=-1}
+Un \textbf{imaginario puro} es $bi$ con $b\in\mathbb{R}$, $b\neq0$. Para $a>0$:
+\formula{\sqrt{-a}=i\sqrt{a}}
+Así, $x^{2}+a^{2}=0$ tiene las soluciones $x=\pm ai$.
+\end{concepto}
+
+\begin{concepto}{Potencias de $i$: un ciclo de 4}
+\centering
+\begin{tikzpicture}[font=\small]
+  \foreach \a/\v/\n in {90/i/1,180/-1/2,270/-i/3,0/1/0}{
+    \node[circle,fill=white,draw=zAzul,minimum size=0.95cm,inner sep=0pt] (p\n) at (\a:1.05) {$\v$};
+    \node[font=\scriptsize,text=zRojo] at (\a:1.85) {$i^{\n}$};}
+  \foreach \x/\y in {0/1,1/2,2/3,3/0}
+    \draw[-{Stealth[length=4pt]},zRojo,line width=0.6pt,shorten >=2pt,shorten <=2pt] (p\x) to[bend right=25] (p\y);
+\end{tikzpicture}
+\formula{i^{n}=i^{\,r},\quad r=\text{residuo de } n\div 4}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Propiedades útiles}
+\begin{puntos}
+\item Cuatro potencias consecutivas suman cero: $i^{k}+i^{k+1}+i^{k+2}+i^{k+3}=0$.
+\item $i^{4n}=1$, \ $i^{4n+1}=i$, \ $i^{4n+2}=-1$, \ $i^{4n+3}=-i$.
+\item $i^{-1}=\tfrac{1}{i}=-i$.
+\item $(ai)(bi)=ab\,i^{2}=-ab$.
+\end{puntos}
+\end{concepto}
+
+\begin{cuidado}
+La regla $\sqrt{a}\sqrt{b}=\sqrt{ab}$ \emph{no} vale si $a$ y $b$ son negativos.
+$\sqrt{-4}\cdot\sqrt{-9}=(2i)(3i)=6i^{2}=-6$, y no $\sqrt{36}=6$. Primero escribe cada raíz con $i$.
+\end{cuidado}
+
+\begin{concepto}{Para calcular $i^{n}$}
+Solo importan las dos últimas cifras de $n$: el residuo de $n\div4$ es el mismo que el de esas dos cifras.
+Ejemplo: $2027\to 27\to$ residuo $3$.
+\end{concepto}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · potencias]{Calcula $E=i^{2027}+i^{2026}+i^{2024}$.}
+\paso{1}Residuos al dividir entre $4$: $27\to3$, \ $26\to2$, \ $24\to0$.
+\paso{2}$i^{2027}=i^{3}=-i$, \ $i^{2026}=i^{2}=-1$, \ $i^{2024}=i^{0}=1$.
+\paso{3}$E=-i-1+1$.
+\rpta{$-i$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · raíces negativas]{Simplifica $\sqrt{-16}+\sqrt{-49}-\sqrt{-25}$ y calcula $\sqrt{-4}\cdot\sqrt{-9}$.}
+\paso{1}$4i+7i-5i=6i$.
+\paso{2}$\sqrt{-4}\cdot\sqrt{-9}=(2i)(3i)=6i^{2}$.
+\paso{3}Como $i^{2}=-1$: $6i^{2}=-6$.
+\rpta{$6i$;\ \ $-6$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Con $i$ todo se reduce a dos ideas: $i^{2}=-1$ y el ciclo de período $4$. Escribe siempre
+$\sqrt{-a}$ como $i\sqrt a$ \emph{antes} de multiplicar.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{Calcula $i^{35}$.}
+\abierta{Calcula $i^{100}$.}
+\abierta{Simplifica $\sqrt{-36}$.}
+\abierta{Calcula $i^{10}+i^{11}$.}
+\abierta{Resuelve $x^{2}+16=0$.}
+\abierta{Calcula $(3i)(-5i)$.}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNMSM}{2}{Calcula $i^{2026}+i^{2027}$.}
+  {\alt{a}{$-1+i$} & \alt{b}{$1-i$} & \alt{c}{$-1-i$} & \alt{d}{$0$} & \alt{e}{$1+i$}}
+\opcion{UNI}{2}{Simplifica $\sqrt{-25}+\sqrt{-9}$.}
+  {\alt{a}{$-8i$} & \alt{b}{$-8$} & \alt{c}{$8$} & \alt{d}{$8i$} & \alt{e}{$2i$}}
+\opcion{UNI}{2}{Calcula $\sqrt{-4}\cdot\sqrt{-9}$.}
+  {\alt{a}{$-6$} & \alt{b}{$6$} & \alt{c}{$6i$} & \alt{d}{$-6i$} & \alt{e}{$-13$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{Calcula $S=i+i^{2}+i^{3}+\cdots+i^{2027}$.}
+  {\alt{a}{$-1$} & \alt{b}{$0$} & \alt{c}{$i$} & \alt{d}{$-1+i$} & \alt{e}{$1$}}
+\opcion{UNMSM}{3}{Si $n\in\mathbb{N}$, ¿cuánto vale $i^{4n+1}+i^{4n+2}+i^{4n+3}$?}
+  {\alt{a}{$0$} & \alt{b}{$i$} & \alt{c}{$-1$} & \alt{d}{$1$} & \alt{e}{$-1-2i$}}
+\opcion{UNMSM}{3}{Halla $\dfrac{\sqrt{-48}}{\sqrt{-3}}$.}
+  {\alt{a}{$4$} & \alt{b}{$-4$} & \alt{c}{$4i$} & \alt{d}{$16$} & \alt{e}{$-4i$}}
+
+\begin{reto}
+Resuelve $x^{2}-4x+13=0$ completando cuadrados.
+{\color{zCrema}\itshape Pista: $x^{2}-4x+13=(x-2)^{2}+9$.}
+\end{reto}
+
+\claves{\cl{1}{$-i$}\cl{2}{$1$}\cl{3}{$6i$}\cl{4}{$-1-i$}\cl{5}{$\pm4i$}%
+\cl{6}{$15$}\cl{7}{C}\cl{8}{D}\cl{9}{A}\cl{10}{A}\cl{11}{C}\cl{12}{A}\cl{13}{$2\pm3i$}}
+\end{document}

@@ -1,0 +1,108 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{33}{Optimización con restricción}{Parte V · Funciones}
+  {Evaluar funciones de dos variables y optimizarlas con una restricción, por sustitución o con multiplicadores de Lagrange.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Funciones de dos variables}
+$f(x,y)$ asigna a cada par $(x,y)$ un único número.
+Ejemplo: si $f(x,y)=xy$, entonces $f(5,3)=15$.
+\end{concepto}
+
+\begin{concepto}{Método 1: sustitución}
+Para optimizar $f(x,y)$ con $g(x,y)=0$:
+\begin{puntos}
+\item Despeja una variable de la restricción.
+\item Sustitúyela en $f$: queda una función de \emph{una} variable.
+\item Si es cuadrática, el óptimo está en el vértice.
+\end{puntos}
+\end{concepto}
+
+\begin{concepto}{Derivada parcial}
+$\dfrac{\partial L}{\partial x}$ se calcula derivando respecto de $x$ y tratando las demás letras como constantes.
+Regla básica: la derivada de $x^{n}$ es $n\,x^{n-1}$; la de una constante, $0$.
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Método 2: Lagrange}
+\formula{L(x,y,\lambda)=f(x,y)+\lambda\,g(x,y)}
+Se resuelve el sistema
+\formula{\frac{\partial L}{\partial x}=0,\quad \frac{\partial L}{\partial y}=0,\quad \frac{\partial L}{\partial\lambda}=0}
+La última ecuación es la propia restricción $g(x,y)=0$.
+\end{concepto}
+
+\begin{concepto}{Interpretación de $\lambda$}
+$\lambda$ mide cuánto cambiaría el óptimo si la restricción se relajara un poco. En economía se le llama \textbf{precio sombra}.
+\end{concepto}
+
+\begin{cuidado}
+Escribe la restricción en la forma $g(x,y)=0$ antes de armar $L$: \ $x+y=10$ \ pasa a ser \ $10-x-y=0$.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · sustitución]{Maximiza $f(x,y)=xy$ sujeto a $x+y=12$.}
+\paso{1}De la restricción: $y=12-x$.
+\paso{2}$f=x(12-x)=-x^{2}+12x$, \ con vértice en $x=6$.
+\paso{3}Entonces $y=6$ y $f(6,6)=36$.
+\rpta{máximo $36$ en $(6,6)$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · Lagrange]{Maximiza $u=xy$ sujeto a $x+2y=40$.}
+\paso{1}$L=xy+\lambda(40-x-2y)$.
+\paso{2}$\tfrac{\partial L}{\partial x}=y-\lambda=0$ \ y \ $\tfrac{\partial L}{\partial y}=x-2\lambda=0$, \ así que $x=2y$.
+\paso{3}En la restricción: $2y+2y=40\Rightarrow y=10$, $x=20$, $\lambda=10$.
+\rpta{$u_{\max}=200$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Con una restricción sencilla, la sustitución basta. Lagrange es el método general: iguala
+a cero las derivadas parciales del lagrangiano y resuelve el sistema.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{Si $f(x,y)=x^{2}+3y$, calcula $f(2,-1)$.}
+\abierta{Si $f(x,y)=2x-y+5$, calcula $f(0,3)$.}
+\abierta{Halla $\dfrac{\partial}{\partial x}(3x+5y)$.}
+\abierta{Halla $\dfrac{\partial}{\partial y}(xy)$.}
+\abierta{Escribe el lagrangiano para optimizar $f=x+y$ sujeto a $xy=16$.}
+\abierta{Si $x+y=8$, escribe $P=xy$ como función de $x$.}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{CÁLCULO}{2}{Si $f(x,y)=3x+2y$, el valor de $f(4,5)$ es:}
+  {\alt{a}{$22$} & \alt{b}{$20$} & \alt{c}{$18$} & \alt{d}{$26$} & \alt{e}{$14$}}
+\opcion{CÁLCULO}{2}{El lagrangiano para maximizar $f(x,y)=xy$ sujeto a $x+y=10$ es:}
+  {\alt{a}{$xy+\lambda(10-x-y)$} & \alt{b}{$xy-\lambda(x+y)$} & \alt{c}{$x+y+\lambda xy$} & \alt{d}{$\lambda(xy-10)$} & \alt{e}{$xy+10\lambda$}}
+\opcion[3]{CÁLCULO}{2}{En las condiciones de Lagrange, la ecuación $\tfrac{\partial L}{\partial\lambda}=0$ equivale a:}
+  {\alt{a}{la función objetivo} & \alt{b}{la restricción $g(x,y)=0$} & \alt{c}{una derivada de $f$}\\[2pt] \alt{d}{una constante} & \alt{e}{ninguna de las anteriores} &}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{CÁLCULO}{3}{Maximizar $f(x,y)=xy$ sujeto a $x+y=20$ da como óptimo:}
+  {\alt{a}{$x=y=10$} & \alt{b}{$x=20$, $y=0$} & \alt{c}{$x=5$, $y=15$} & \alt{d}{$x=0$, $y=20$} & \alt{e}{$x=y=5$}}
+\opcion[3]{CÁLCULO}{3}{En economía, al multiplicador de Lagrange $\lambda$ se le llama:}
+  {\alt{a}{tasa de interés} & \alt{b}{precio sombra} & \alt{c}{costo marginal}\\[2pt] \alt{d}{utilidad total} & \alt{e}{excedente del consumidor} &}
+\opcion{CÁLCULO}{3}{El valor mínimo de $x^{2}+y^{2}$ sujeto a $x+y=10$ es:}
+  {\alt{a}{$25$} & \alt{b}{$50$} & \alt{c}{$100$} & \alt{d}{$10$} & \alt{e}{$20$}}
+
+\begin{reto}
+Un rectángulo tiene $60$ cm de perímetro. ¿Qué dimensiones le dan el área máxima y cuánto vale esa área?
+\end{reto}
+
+\claves{\cl{1}{$1$}\cl{2}{$2$}\cl{3}{$3$}\cl{4}{$x$}\cl{5}{$x+y+\lambda(16-xy)$}%
+\cl{6}{$8x-x^{2}$}\cl{7}{A}\cl{8}{A}\cl{9}{B}\cl{10}{A}\cl{11}{B}\cl{12}{B}\cl{13}{$15\times15$; $225$ cm$^{2}$}}
+\end{document}

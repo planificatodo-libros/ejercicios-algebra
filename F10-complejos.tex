@@ -1,0 +1,114 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{10}{Números complejos}{Parte II · Conjuntos numéricos}
+  {Operar con complejos en forma binómica, hallar conjugado y módulo, y usar la forma polar con De Moivre.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Forma binómica}
+\formula{z=a+bi,\qquad \operatorname{Re}(z)=a,\ \ \operatorname{Im}(z)=b}
+\begin{puntos}
+\item \textbf{Igualdad:} $a+bi=c+di\iff a=c\ \wedge\ b=d$.
+\item \textbf{Conjugado:} $\bar z=a-bi$.
+\item \textbf{Módulo:} $|z|=\sqrt{a^{2}+b^{2}}$, \ y \ $z\,\bar z=|z|^{2}$.
+\end{puntos}
+\end{concepto}
+
+\begin{concepto}{Plano de Argand-Gauss}
+\centering
+\begin{tikzpicture}[scale=0.62,font=\scriptsize]
+  \draw[-{Stealth[length=4pt]},zTexto!70] (-0.6,0) -- (4.4,0) node[below] {Re};
+  \draw[-{Stealth[length=4pt]},zTexto!70] (0,-2.4) -- (0,3.2) node[left] {Im};
+  \draw[zAzul,line width=0.9pt] (0,0) -- (3,2.2);
+  \fill[zAzul] (3,2.2) circle (2.5pt) node[above right] {$z=a+bi$};
+  \fill[zRojo] (3,-2.2) circle (2.5pt) node[below right] {$\bar z$};
+  \draw[dashed,zTexto!50] (3,2.2) -- (3,-2.2);
+  \node[text=zAzul] at (1.25,1.45) {$r$};
+  \draw[zRojo] (0.8,0) arc (0:36:0.8); \node[text=zRojo] at (1.15,0.33) {$\theta$};
+\end{tikzpicture}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Operaciones}
+\formula{(a+bi)(c+di)=(ac-bd)+(ad+bc)i}
+\textbf{División:} multiplica arriba y abajo por el conjugado del denominador:
+\formula{\frac{z}{w}=\frac{z\,\bar w}{|w|^{2}}}
+\end{concepto}
+
+\begin{concepto}{Forma polar y De Moivre}
+Con $r=|z|$ y $\theta$ el argumento:
+\formula{z=r(\cos\theta+i\sen\theta)}
+\formula{z^{n}=r^{n}\bigl(\cos n\theta+i\sen n\theta\bigr)}
+\end{concepto}
+
+\begin{cuidado}
+$|a+bi|$ es $\sqrt{a^{2}+b^{2}}$, \emph{no} $a+b$: \ $|3+4i|=5$, no $7$.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · división]{Calcula $\dfrac{3+2i}{1-i}$.}
+\paso{1}Multiplicamos por el conjugado $1+i$: $\dfrac{(3+2i)(1+i)}{(1-i)(1+i)}$.
+\paso{2}Numerador: $3+3i+2i+2i^{2}=1+5i$.
+\paso{3}Denominador: $1-i^{2}=2$.
+\rpta{$\tfrac12+\tfrac52\,i$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · De Moivre]{Calcula $(1+i)^{8}$.}
+\paso{1}$r=\sqrt{1+1}=\sqrt2$ y $\theta=\tfrac{\pi}{4}$ (primer cuadrante, $a=b$).
+\paso{2}$(1+i)^{8}=(\sqrt2)^{8}\bigl(\cos 2\pi+i\sen 2\pi\bigr)$.
+\paso{3}$(\sqrt2)^{8}=16$ y $\cos2\pi=1$, $\sen2\pi=0$.
+\rpta{$16$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Sumar y restar es más fácil en forma binómica; multiplicar, dividir y elevar a potencias,
+en forma polar. El conjugado es la herramienta para dividir.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{Calcula $(2+3i)+(4-5i)$.}
+\abierta{Calcula $(2+3i)(1-i)$.}
+\abierta{Halla el conjugado y el módulo de $z=6-8i$.}
+\abierta{Halla $a$ y $b$ si $(a+2)+(b-1)i=5+3i$.}
+\abierta{Calcula $(1+i)^{2}$.}
+\abierta{¿En qué cuadrante está $z=-3+2i$?}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNI}{2}{Calcula $\dfrac{5+i}{1+i}$.}
+  {\alt{a}{$3+2i$} & \alt{b}{$5$} & \alt{c}{$2-3i$} & \alt{d}{$6-4i$} & \alt{e}{$3-2i$}}
+\opcion{UNMSM}{2}{Halla el inverso multiplicativo de $z=2-i$.}
+  {\alt{a}{$\tfrac{2}{5}+\tfrac{1}{5}i$} & \alt{b}{$\tfrac{1}{2}+i$} & \alt{c}{$\tfrac{2}{5}-\tfrac{1}{5}i$} & \alt{d}{$2+i$} & \alt{e}{$\tfrac{2}{3}+\tfrac{1}{3}i$}}
+\opcion{UNAC}{2}{Calcula $(1-i)^{2}$.}
+  {\alt{a}{$2$} & \alt{b}{$2i$} & \alt{c}{$1-i$} & \alt{d}{$-2i$} & \alt{e}{$-2$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{Si $z=x+yi$ cumple $z+2\bar z=6-5i$, halla $|z|$.}
+  {\alt{a}{$\sqrt{61}$} & \alt{b}{$7$} & \alt{c}{$29$} & \alt{d}{$\sqrt{13}$} & \alt{e}{$\sqrt{29}$}}
+\opcion{UNI}{3}{Calcula $(1+\sqrt{3}\,i)^{6}$.}
+  {\alt{a}{$64$} & \alt{b}{$-64$} & \alt{c}{$64i$} & \alt{d}{$8$} & \alt{e}{$32$}}
+\opcion{UNI}{3}{Las soluciones de $z^{2}=-5+12i$ son:}
+  {\alt{a}{$\pm(3+2i)$} & \alt{b}{$\pm(2+3i)$} & \alt{c}{$\pm(2-3i)$} & \alt{d}{$\pm(1+4i)$} & \alt{e}{$\pm(5+12i)$}}
+
+\begin{reto}
+¿Cuál es el menor natural $n\geq1$ tal que $(1+i)^{n}$ es un número real?
+{\color{zCrema}\itshape Pista: el argumento de $1+i$ es $45^{\circ}$.}
+\end{reto}
+
+\claves{\cl{1}{$6-2i$}\cl{2}{$5+i$}\cl{3}{$6+8i$; $10$}\cl{4}{$a=3$, $b=4$}\cl{5}{$2i$}%
+\cl{6}{Segundo}\cl{7}{E}\cl{8}{A}\cl{9}{D}\cl{10}{E}\cl{11}{A}\cl{12}{B}\cl{13}{$4$}}
+\end{document}

@@ -1,0 +1,119 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{27}{Características de las funciones}{Parte V · Funciones}
+  {Decidir si una función es par, impar o periódica, y usar esas propiedades para calcular valores.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Función par}
+\formula{f(-x)=f(x)\quad\forall x\in\Dom f}
+Su gráfica es simétrica respecto al eje $y$. \ Ejemplos: $x^{2}$, $|x|$, $\cos x$.
+\end{concepto}
+
+\begin{concepto}{Función impar}
+\formula{f(-x)=-f(x)\quad\forall x\in\Dom f}
+Simétrica respecto al origen. \ Ejemplos: $x^{3}$, $\tfrac1x$, $\sen x$.\par\vspace{3pt}
+\centering
+\begin{tikzpicture}[scale=0.42,font=\tiny]
+  \begin{scope}
+  \draw[zTexto!50] (-2.2,0) -- (2.2,0) (0,-0.3) -- (0,2.4);
+  \draw[zAzul,line width=0.8pt,domain=-1.5:1.5,samples=30] plot (\x,{\x*\x});
+  \node[font=\scriptsize,text=zAzulOsc] at (0,-1.0) {par};
+  \end{scope}
+  \begin{scope}[xshift=6cm]
+  \draw[zTexto!50] (-2.2,0) -- (2.2,0) (0,-2.2) -- (0,2.2);
+  \draw[zRojo,line width=0.8pt,domain=-1.3:1.3,samples=30] plot (\x,{\x*\x*\x});
+  \node[font=\scriptsize,text=zRojo] at (1.4,-1.6) {impar};
+  \end{scope}
+\end{tikzpicture}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Producto de funciones}
+\begin{tabla}{>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+par $\cdot$ par & impar $\cdot$ impar & par $\cdot$ impar\\
+\textbf{par} & \textbf{par} & \textbf{impar}\\
+\end{tabla}
+Como con los signos: par $\leftrightarrow$ «$+$», impar $\leftrightarrow$ «$-$».
+\end{concepto}
+
+\begin{concepto}{Función periódica}
+\formula{f(x+T)=f(x)\quad\forall x}
+El menor $T>0$ es el \textbf{periodo}.
+\begin{puntos}
+\item $\sen x$, $\cos x$: \ $2\pi$. \quad $\tg x$: \ $\pi$.
+\item $\sen(kx)$ y $\cos(kx)$: \ $\tfrac{2\pi}{|k|}$.
+\item $x-\me{x}$: periodo $1$.
+\end{puntos}
+\end{concepto}
+
+\begin{cuidado}
+Una función puede no ser par ni impar: $f(x)=x^{2}+x$ no cumple ninguna de las dos condiciones.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · paridad]{Determina si $f(x)=x^{3}-5x$ es par, impar o ninguna.}
+\paso{1}$f(-x)=(-x)^{3}-5(-x)=-x^{3}+5x$.
+\paso{2}$-f(x)=-x^{3}+5x$.
+\paso{3}Coinciden: $f(-x)=-f(x)$.
+\rpta{Es impar}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · periodo]{Halla el periodo de $f(x)=\sen(3x)$.}
+\paso{1}Para $\sen(kx)$ el periodo es $\tfrac{2\pi}{|k|}$.
+\paso{2}Con $k=3$: $T=\tfrac{2\pi}{3}$.
+\paso{3}Control: $\sen\bigl(3(x+\tfrac{2\pi}{3})\bigr)=\sen(3x+2\pi)=\sen 3x$.
+\rpta{$T=\tfrac{2\pi}{3}$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Para decidir la paridad, calcula $f(-x)$ y compárala con $f(x)$ y con $-f(x)$. En un polinomio:
+solo potencias pares $\Rightarrow$ par; solo impares $\Rightarrow$ impar.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{¿Es par $f(x)=x^{4}-3x^{2}$?}
+\abierta{¿Es impar $f(x)=2x^{3}+x$?}
+\abierta{$f(x)=x^{2}+x$, ¿es par, impar o ninguna?}
+\abierta{Si $f$ es impar y $f(2)=7$, halla $f(-2)$.}
+\abierta{Si $f$ es par y $f(3)=-4$, halla $f(-3)$.}
+\abierta{Halla el periodo de $f(x)=\cos(2x)$.}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNI}{2}{¿Cuál de las siguientes funciones es par?}
+  {\alt{a}{$x^{3}$} & \alt{b}{$x^{2}+1$} & \alt{c}{$x+1$} & \alt{d}{$\sen x$} & \alt{e}{$x^{5}-x$}}
+\opcion{UNMSM}{2}{¿Cuál de las siguientes funciones es impar?}
+  {\alt{a}{$x^{2}$} & \alt{b}{$|x|$} & \alt{c}{$x^{3}-x$} & \alt{d}{$\cos x$} & \alt{e}{$3$}}
+\opcion{UNAC}{2}{Si $f(x)=x^{2}-5$, entonces $f(-3)$ es igual a:}
+  {\alt{a}{$f(3)$} & \alt{b}{$-f(3)$} & \alt{c}{$f(3)+1$} & \alt{d}{$-f(3)-1$} & \alt{e}{indeterminado}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{Si $f$ es par y $g$ es impar, $f\cdot g$ es:}
+  {\alt{a}{par} & \alt{b}{impar} & \alt{c}{constante} & \alt{d}{periódica} & \alt{e}{indeterminado}}
+\opcion{UNI}{3}{La función $f(x)=x-\me{x}$ tiene rango:}
+  {\alt{a}{$\mathbb{R}$} & \alt{b}{$\mathbb{Z}$} & \alt{c}{$\ca{0}{1}$} & \alt{d}{$\ab{0}{1}$} & \alt{e}{$\ac{0}{1}$}}
+\opcion{UNMSM}{3}{El periodo de $f(x)=\sen(4x)+\cos(2x)$ es:}
+  {\alt{a}{$\tfrac{\pi}{2}$} & \alt{b}{$\pi$} & \alt{c}{$2\pi$} & \alt{d}{$4\pi$} & \alt{e}{$\tfrac{\pi}{4}$}}
+
+\begin{reto}
+$f$ es una función impar definida en $\mathbb{R}$ y, para $x>0$, se cumple $f(x)=x^{2}-2x$. Halla $f(-3)$ y $f(0)$.
+\end{reto}
+
+\claves{\cl{1}{Sí}\cl{2}{Sí}\cl{3}{Ninguna}\cl{4}{$-7$}\cl{5}{$-4$}%
+\cl{6}{$\pi$}\cl{7}{B}\cl{8}{C}\cl{9}{A}\cl{10}{B}\cl{11}{C}\cl{12}{B}\cl{13}{$f(-3)=-3$; $f(0)=0$}}
+\end{document}

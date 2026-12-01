@@ -1,0 +1,117 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{30}{Monotonía y optimización de funciones}{Parte V · Funciones}
+  {Determinar dónde crece o decrece una función, su concavidad y sus valores máximo y mínimo.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Crecimiento}
+\begin{puntos}
+\item \textbf{Creciente} en $I$: si $x_{1}<x_{2}$, entonces $f(x_{1})<f(x_{2})$.
+\item \textbf{Decreciente} en $I$: si $x_{1}<x_{2}$, entonces $f(x_{1})>f(x_{2})$.
+\end{puntos}
+La función afín $mx+b$ crece si $m>0$ y decrece si $m<0$.
+\end{concepto}
+
+\begin{concepto}{La parábola $ax^{2}+bx+c$}
+\centering
+\begin{tikzpicture}[scale=0.5,font=\scriptsize]
+  \draw[-{Stealth[length=3pt]},zTexto!60] (-0.4,0) -- (6.4,0); \draw[-{Stealth[length=3pt]},zTexto!60] (0,-0.4) -- (0,4.2);
+  \draw[zAzul,line width=0.9pt,domain=0.6:5.4,samples=40] plot (\x,{0.45*(\x-3)*(\x-3)+0.6});
+  \fill[zRojo] (3,0.6) circle (3pt) node[below=2pt] {$(h,k)$};
+  \draw[zRojo,-{Stealth[length=3pt]}] (1.0,3.4) -- (2.0,2.0); \node[text=zRojo] at (0.95,3.8) {decrece};
+  \draw[zVerdeZ,-{Stealth[length=3pt]}] (4.0,2.0) -- (5.0,3.4); \node[text=zVerdeZ] at (5.2,3.8) {crece};
+\end{tikzpicture}\par\raggedright
+Con $a>0$: decrece en $\ac{-\infty}{h}$, crece en $\ca{h}{+\infty}$, mínimo $k$ y es \textbf{convexa} ($\cup$).
+Con $a<0$ ocurre todo lo contrario: máximo $k$ y es \textbf{cóncava} ($\cap$).
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Extremos en un intervalo cerrado}
+Para $f$ continua en $\ce{p}{q}$, compara los valores en:
+\begin{puntos}
+\item los extremos $p$ y $q$;
+\item el vértice $h$, si está dentro del intervalo.
+\end{puntos}
+El mayor es el máximo absoluto y el menor, el mínimo.
+\end{concepto}
+
+\begin{concepto}{Problemas de optimización}
+\begin{puntos}
+\item \textbf{1.} Nombra la variable y escribe la cantidad a optimizar.
+\item \textbf{2.} Usa el dato fijo para dejarla con \emph{una} variable.
+\item \textbf{3.} Si sale una cuadrática, el óptimo está en el vértice.
+\end{puntos}
+\end{concepto}
+
+\begin{cuidado}
+El vértice da el extremo en todo $\mathbb{R}$; en un intervalo cerrado no olvides evaluar los bordes.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · monotonía]{Halla dónde crece y dónde decrece $f(x)=x^{2}-6x+8$, y su valor mínimo.}
+\paso{1}$a=1>0$ \ y \ $h=-\tfrac{-6}{2}=3$.
+\paso{2}Decrece en $\ac{-\infty}{3}$ y crece en $\ca{3}{+\infty}$.
+\paso{3}Mínimo: $f(3)=9-18+8=-1$.
+\rpta{mínimo $-1$ en $x=3$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · optimización]{Dos números suman $20$. ¿Cuál es el mayor producto posible?}
+\paso{1}Si uno es $x$, el otro es $20-x$: \ $P(x)=x(20-x)=-x^{2}+20x$.
+\paso{2}$a=-1<0$: máximo en $h=-\tfrac{20}{2(-1)}=10$.
+\paso{3}$P(10)=10\cdot10=100$.
+\rpta{$100$ \ (con $10$ y $10$)}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Optimizar es escribir una función de una sola variable y buscar su vértice (o comparar los
+extremos del intervalo). El signo de $a$ te dice si el vértice es máximo o mínimo.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{¿En qué intervalo crece $f(x)=x^{2}-8x+1$?}
+\abierta{¿En qué intervalo decrece $f(x)=-x^{2}+2x$?}
+\abierta{¿$f(x)=2x^{2}-3$ es convexa o cóncava?}
+\abierta{Halla el mínimo de $f(x)=x^{2}+4x+9$.}
+\abierta{Halla el máximo de $f(x)=-x^{2}+10x$ y dónde ocurre.}
+\abierta{¿Es creciente $f(x)=3x-1$? Justifica.}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNI}{2}{La función $f(x)=x^{2}-4x+3$ decrece en:}
+  {\alt{a}{$\ac{-\infty}{2}$} & \alt{b}{$\ca{2}{+\infty}$} & \alt{c}{$\ac{-\infty}{1}$} & \alt{d}{$\ca{3}{+\infty}$} & \alt{e}{$\mathbb{R}$}}
+\opcion{UNI}{2}{La función $f(x)=-x^{2}+6x-5$ es creciente en:}
+  {\alt{a}{$\ca{3}{+\infty}$} & \alt{b}{$\ac{-\infty}{3}$} & \alt{c}{$\ca{5}{+\infty}$} & \alt{d}{$\ac{-\infty}{1}$} & \alt{e}{$\mathbb{R}$}}
+\opcion{UNI}{2}{El mínimo absoluto de $f(x)=x^{2}-6x+5$ en $\mathbb{R}$ es:}
+  {\alt{a}{$-4$} & \alt{b}{$5$} & \alt{c}{$0$} & \alt{d}{$3$} & \alt{e}{$-6$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{El máximo absoluto de $f(x)=x^{2}-6x+5$ en $\ce{0}{5}$ es:}
+  {\alt{a}{$-4$} & \alt{b}{$0$} & \alt{c}{$5$} & \alt{d}{$3$} & \alt{e}{no existe}}
+\opcion{UNI}{3}{Con $80$ m de cerca para un corral rectangular junto a un muro (que cubre un lado), el área máxima es:}
+  {\alt{a}{$400$ m$^{2}$} & \alt{b}{$800$ m$^{2}$} & \alt{c}{$1600$ m$^{2}$} & \alt{d}{$640$ m$^{2}$} & \alt{e}{$320$ m$^{2}$}}
+\opcion{UNI}{3}{La función $f(x)=2x^{2}-8x+1$ alcanza su mínimo absoluto en:}
+  {\alt{a}{$x=1$} & \alt{b}{$x=2$} & \alt{c}{$x=4$} & \alt{d}{$x=-2$} & \alt{e}{$x=8$}}
+
+\begin{reto}
+Una tienda vende un producto a $p$ soles y sus ingresos diarios son $I(p)=p\,(200-4p)$. ¿Qué precio maximiza
+los ingresos y cuál es el ingreso máximo?
+\end{reto}
+
+\claves{\cl{1}{$\ca{4}{+\infty}$}\cl{2}{$\ca{1}{+\infty}$}\cl{3}{Convexa}\cl{4}{$5$}\cl{5}{$25$, en $x=5$}%
+\cl{6}{Sí: $m=3>0$}\cl{7}{A}\cl{8}{B}\cl{9}{A}\cl{10}{C}\cl{11}{B}\cl{12}{B}\cl{13}{S/\,25; S/\,2500}}
+\end{document}

@@ -1,0 +1,106 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{06}{Números racionales}{Parte II · Conjuntos numéricos}
+  {Operar con fracciones, hallar la fracción generatriz de un decimal y resolver problemas de fracciones.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{El conjunto $\mathbb{Q}$}
+\formula{\mathbb{Q}=\Bigl\{\tfrac{a}{b}:\ a,b\in\mathbb{Z},\ b\neq 0\Bigr\}}
+\begin{puntos}
+\item \textbf{Densidad:} entre dos racionales siempre hay otro; por ejemplo, el punto medio $\tfrac{x+y}{2}$.
+\item $\tfrac{a}{b}$ irreducible da decimal \textbf{exacto} solo si $b$ no tiene más primos que $2$ y $5$.
+\end{puntos}
+\end{concepto}
+
+\begin{concepto}{Operaciones}
+\formula{\frac{a}{b}+\frac{c}{d}=\frac{ad+bc}{bd}\qquad \frac{a}{b}\cdot\frac{c}{d}=\frac{ac}{bd}\qquad \frac{a}{b}\div\frac{c}{d}=\frac{ad}{bc}}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Fracción generatriz}
+\begin{tabla}{>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Decimal} & \textbf{Generatriz}\\\midrule
+Exacto & $0.abc=\dfrac{abc}{1000}$\\[6pt]
+Periódico puro & $0.\overline{ab}=\dfrac{ab}{99}$\\[6pt]
+Periódico mixto & $0.a\overline{bc}=\dfrac{abc-a}{990}$\\
+\bottomrule
+\end{tabla}
+Un $9$ por cada cifra del periodo y un $0$ por cada cifra no periódica.
+\end{concepto}
+
+\begin{cuidado}
+$0.\overline{9}$ no es «casi $1$»: es exactamente $\tfrac{9}{9}=1$.
+\end{cuidado}
+
+\begin{concepto}{Problemas con fracciones}
+«$\tfrac{2}{3}$ \emph{del resto}» se calcula sobre lo que queda, no sobre el total. En caños: se suman las \emph{velocidades} $\tfrac{1}{t_{1}}+\tfrac{1}{t_{2}}$.
+\end{concepto}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · generatriz]{Halla la fracción generatriz de $0.2\overline{45}$.}
+\paso{1}Periódico mixto: una cifra no periódica ($2$) y dos periódicas ($45$).
+\paso{2}$0.2\overline{45}=\dfrac{245-2}{990}=\dfrac{243}{990}$.
+\paso{3}Simplificamos entre $9$: $\dfrac{27}{110}$.
+\rpta{$\tfrac{27}{110}$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · caños]{Un caño llena un tanque en $4$ h y otro en $12$ h. Juntos, ¿en cuánto tiempo lo llenan?}
+\paso{1}En una hora: $\tfrac14$ y $\tfrac1{12}$ del tanque.
+\paso{2}Juntos: $\tfrac14+\tfrac1{12}=\tfrac{3+1}{12}=\tfrac13$ del tanque por hora.
+\paso{3}Tiempo $=1\div\tfrac13=3$ h.
+\rpta{$3$ horas}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Para comparar, sumar o restar fracciones, llévalas a común denominador. Para pasar un decimal a
+fracción, usa la generatriz y simplifica al final.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{Halla la fracción generatriz de $0.75$.}
+\abierta{Halla la fracción generatriz de $0.\overline{36}$.}
+\abierta{Halla la fracción generatriz de $1.2\overline{3}$.}
+\abierta{Calcula $\tfrac23+\tfrac56-\tfrac14$.}
+\abierta{¿$\tfrac{3}{40}$ genera un decimal exacto o periódico? Escríbelo.}
+\abierta{Escribe un racional que esté entre $\tfrac13$ y $\tfrac12$.}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNAC}{2}{¿Cuál de las fracciones genera un decimal exacto?}
+  {\alt{a}{$\tfrac{7}{80}$} & \alt{b}{$\tfrac{7}{30}$} & \alt{c}{$\tfrac{5}{12}$} & \alt{d}{$\tfrac{2}{7}$} & \alt{e}{$\tfrac{1}{15}$}}
+\opcion{UNI}{2}{¿Qué racional está exactamente en el punto medio de $\tfrac{2}{3}$ y $\tfrac{3}{4}$?}
+  {\alt{a}{$\tfrac{5}{7}$} & \alt{b}{$\tfrac{17}{12}$} & \alt{c}{$\tfrac{1}{12}$} & \alt{d}{$\tfrac{5}{12}$} & \alt{e}{$\tfrac{17}{24}$}}
+\opcion{UNALM}{2}{Un abono lleva $\tfrac{3}{8}$ de nitrógeno y $\tfrac{1}{4}$ de fósforo; el resto es potasio. ¿Qué fracción es potasio?}
+  {\alt{a}{$\tfrac{5}{8}$} & \alt{b}{$\tfrac{1}{2}$} & \alt{c}{$\tfrac{3}{8}$} & \alt{d}{$\tfrac{1}{3}$} & \alt{e}{$\tfrac{1}{8}$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNMSM}{3}{Calcula $E=0.\overline{6}+0.1\overline{6}+0.08\overline{3}$.}
+  {\alt{a}{$\tfrac{17}{20}$} & \alt{b}{$\tfrac{11}{12}$} & \alt{c}{$\tfrac{9}{10}$} & \alt{d}{$1$} & \alt{e}{$\tfrac{5}{6}$}}
+\opcion{UNALM}{3}{Un fundo dedica $\tfrac{2}{5}$ de su área a papa y $\tfrac{1}{3}$ del resto a quinua; quedan $36$ ha sin sembrar. ¿Cuántas hectáreas tiene?}
+  {\alt{a}{$90$} & \alt{b}{$60$} & \alt{c}{$135$} & \alt{d}{$54$} & \alt{e}{$45$}}
+\opcion{UNI}{3}{Una aleación de $40$ kg tiene $\tfrac{3}{8}$ de cobre. ¿Cuántos kg de cobre puro hay que añadir para que el cobre sea la mitad?}
+  {\alt{a}{$5$} & \alt{b}{$15$} & \alt{c}{$10$} & \alt{d}{$20$} & \alt{e}{$8$}}
+
+\begin{reto}
+Halla la fracción generatriz irreducible de $0.3\overline{18}$ y da la suma de su numerador y su denominador.
+\end{reto}
+
+\claves{\cl{1}{$\tfrac34$}\cl{2}{$\tfrac{4}{11}$}\cl{3}{$\tfrac{37}{30}$}\cl{4}{$\tfrac54$}\cl{5}{Exacto: $0.075$}%
+\cl{6}{p.\,ej. $\tfrac{5}{12}$}\cl{7}{A}\cl{8}{E}\cl{9}{C}\cl{10}{B}\cl{11}{A}\cl{12}{C}\cl{13}{$\tfrac{7}{22}$; $29$}}
+\end{document}

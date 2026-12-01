@@ -1,0 +1,104 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{20}{Teoría de ecuaciones polinomiales}{Parte IV · Ecuaciones e inecuaciones}
+  {Relacionar raíces y coeficientes, buscar raíces racionales y aplicar el teorema de las raíces conjugadas.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Teorema fundamental del álgebra}
+Todo polinomio de grado $n\geq1$ tiene exactamente $n$ raíces en $\mathbb{C}$, contando multiplicidades.
+\end{concepto}
+
+\begin{concepto}{Cardano-Viète para la cúbica}
+Si $ax^{3}+bx^{2}+cx+d=0$ tiene raíces $r_{1},r_{2},r_{3}$:
+\formula{r_{1}+r_{2}+r_{3}=-\frac{b}{a}}
+\formula{r_{1}r_{2}+r_{1}r_{3}+r_{2}r_{3}=\frac{c}{a}}
+\formula{r_{1}r_{2}r_{3}=-\frac{d}{a}}
+Los signos alternan: $-,\ +,\ -,\ \ldots$
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Raíces racionales}
+Si $P(x)$ tiene coeficientes enteros, sus posibles raíces racionales son
+\formula{\pm\frac{\text{divisores del término independiente}}{\text{divisores del coeficiente principal}}}
+Prueba cada candidato con Ruffini.
+\end{concepto}
+
+\begin{concepto}{Raíces conjugadas}
+\begin{puntos}
+\item Coeficientes \textbf{reales}: si $a+bi$ es raíz, también $a-bi$.
+\item Coeficientes \textbf{racionales}: si $p+\sqrt q$ es raíz, también $p-\sqrt q$.
+\end{puntos}
+\end{concepto}
+
+\begin{cuidado}
+En grado par el producto de raíces es $+\tfrac{\text{término indep.}}{a}$; en grado impar, $-\tfrac{\text{término indep.}}{a}$.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · raíces racionales]{Resuelve $x^{3}-6x^{2}+11x-6=0$.}
+\paso{1}Candidatos: $\pm1,\pm2,\pm3,\pm6$. \ $P(1)=1-6+11-6=0$.
+\paso{2}Ruffini con $1$: cociente $x^{2}-5x+6$.
+\paso{3}$x^{2}-5x+6=(x-2)(x-3)$.
+\rpta{$\mathrm{CS}=\{1,2,3\}$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · conjugadas]{Halla el polinomio mónico de menor grado, con coeficientes racionales, que tiene por raíces $2$ y $1-\sqrt3$.}
+\paso{1}También es raíz $1+\sqrt3$.
+\paso{2}$(x-1+\sqrt3)(x-1-\sqrt3)=(x-1)^{2}-3=x^{2}-2x-2$.
+\paso{3}$(x-2)(x^{2}-2x-2)$.
+\rpta{$x^{3}-4x^{2}+2x+4$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Para resolver una cúbica, encuentra \emph{una} raíz entre los candidatos racionales; Ruffini
+la reduce a una cuadrática que ya sabes resolver.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{¿Cuántas raíces tiene $x^{5}-3x+1=0$ en $\mathbb{C}$?}
+\abierta{Halla la suma de las raíces de $2x^{3}-6x^{2}+x-4=0$.}
+\abierta{Halla el producto de las raíces de $2x^{3}-6x^{2}+x-4=0$.}
+\abierta{Si $3-2i$ es raíz de un polinomio de coeficientes reales, ¿qué otra raíz tiene seguro?}
+\abierta{Comprueba si $x=2$ es raíz de $x^{3}-3x^{2}+4$.}
+\abierta{Escribe las posibles raíces racionales de $x^{3}-x^{2}-4x+4$.}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNI}{2}{La suma de las raíces de $3x^{4}-2x^{3}+x-5=0$ es:}
+  {\alt{a}{$-\tfrac{2}{3}$} & \alt{b}{$\tfrac{1}{3}$} & \alt{c}{$\tfrac{2}{3}$} & \alt{d}{$-\tfrac{5}{3}$} & \alt{e}{$0$}}
+\opcion{UNI}{2}{El producto de las raíces de $3x^{4}-2x^{3}+x-5=0$ es:}
+  {\alt{a}{$\tfrac{5}{3}$} & \alt{b}{$-\tfrac{5}{3}$} & \alt{c}{$\tfrac{2}{3}$} & \alt{d}{$-\tfrac{1}{3}$} & \alt{e}{$5$}}
+\opcion{UNI}{2}{El polinomio mónico de menor grado, con coeficientes reales, que tiene por raíz a $1+2i$ es:}
+  {\alt{a}{$x^{2}-2x+5$} & \alt{b}{$x^{2}+2x+5$} & \alt{c}{$x^{2}-2x-3$} & \alt{d}{$x^{2}-2x+3$} & \alt{e}{$x-1-2i$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{Si $r_{1},r_{2},r_{3}$ son las raíces de $x^{3}-2x^{2}-5x+6=0$, entonces $\tfrac{1}{r_{1}}+\tfrac{1}{r_{2}}+\tfrac{1}{r_{3}}$ vale:}
+  {\alt{a}{$2$} & \alt{b}{$-\tfrac{5}{6}$} & \alt{c}{$\tfrac{6}{5}$} & \alt{d}{$-\tfrac{1}{3}$} & \alt{e}{$\tfrac{5}{6}$}}
+\opcion{UNI}{3}{El conjunto solución de $2x^{3}-3x^{2}-11x+6=0$ es:}
+  {\alt{a}{$\{2,-\tfrac{1}{2},3\}$} & \alt{b}{$\{-2,\tfrac{1}{2},3\}$} & \alt{c}{$\{-2,1,3\}$} & \alt{d}{$\{-3,\tfrac{1}{2},2\}$} & \alt{e}{$\{1,2,3\}$}}
+\opcion{UNI}{3}{Si $x^{3}+ax^{2}+bx-6$ tiene por raíces a $1$ y $2$, entonces $a+b$ vale:}
+  {\alt{a}{$2$} & \alt{b}{$3$} & \alt{c}{$4$} & \alt{d}{$5$} & \alt{e}{$6$}}
+
+\begin{reto}
+Las raíces de $x^{3}-9x^{2}+23x-15=0$ están en progresión aritmética. Halla las tres raíces.
+{\color{zCrema}\itshape Pista: escríbelas como $m-d$, $m$, $m+d$ y usa la suma.}
+\end{reto}
+
+\claves{\cl{1}{$5$}\cl{2}{$3$}\cl{3}{$2$}\cl{4}{$3+2i$}\cl{5}{Sí: $P(2)=0$}%
+\cl{6}{$\pm1,\pm2,\pm4$}\cl{7}{C}\cl{8}{B}\cl{9}{A}\cl{10}{E}\cl{11}{B}\cl{12}{D}\cl{13}{$1$, $3$ y $5$}}
+\end{document}

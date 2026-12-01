@@ -1,0 +1,114 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{39}{Derivadas}{Parte VII · Introducción al cálculo}
+  {Calcular derivadas por definición y con reglas básicas, y usarlas para hallar rectas tangentes y óptimos.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Derivada como límite}
+\formula{f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h}}
+Es la \textbf{pendiente de la recta tangente} a la gráfica en $x=a$, o la rapidez de cambio de $f$.\par\vspace{2pt}
+\centering
+\begin{tikzpicture}[scale=0.55,font=\scriptsize]
+  \draw[-{Stealth[length=3pt]},zTexto!60] (-0.3,0) -- (5.6,0) node[below] {$x$};
+  \draw[-{Stealth[length=3pt]},zTexto!60] (0,-0.3) -- (0,4.4) node[left] {$y$};
+  \draw[zAzul,line width=0.9pt,domain=0.3:4.6,samples=40] plot (\x,{0.18*\x*\x+0.4});
+  \draw[zRojo,line width=0.8pt] (0.6,0.05) -- (4.6,2.93);
+  \fill[zRojo] (2,1.12) circle (3pt) node[above left=-1pt] {$(a,f(a))$};
+  \node[text=zRojo,anchor=west] at (4.6,2.6) {tangente};
+\end{tikzpicture}
+\end{concepto}
+
+\begin{concepto}{Recta tangente}
+\formula{y-f(a)=f'(a)\,(x-a)}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Reglas básicas}
+\begin{tabla}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Función} & \textbf{Derivada}\\\midrule
+$c$ (constante) & $0$\\
+$x^{n}$ & $n\,x^{n-1}$\\
+$c\,f(x)$ & $c\,f'(x)$\\
+$f(x)\pm g(x)$ & $f'(x)\pm g'(x)$\\
+\bottomrule
+\end{tabla}
+Ejemplo: $(3x^{4}-5x^{2}+7)'=12x^{3}-10x$.
+\end{concepto}
+
+\begin{concepto}{Tangente horizontal y óptimos}
+Donde $f'(x)=0$ la tangente es horizontal: allí pueden estar los máximos y mínimos.
+\end{concepto}
+
+\begin{cuidado}
+Al derivar $x^{n}$ el exponente \emph{baja} y se resta $1$: \ $(x^{3})'=3x^{2}$, no $3x^{3}$ ni $x^{2}$.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · por definición]{Halla $f'(2)$ por definición si $f(x)=x^{2}+1$.}
+\paso{1}$f(2+h)-f(2)=(4+4h+h^{2}+1)-5=4h+h^{2}$.
+\paso{2}$\dfrac{4h+h^{2}}{h}=4+h$.
+\paso{3}$\lim\limits_{h\to0}(4+h)=4$. \ (Con la regla: $f'(x)=2x$, \ $f'(2)=4$.)
+\rpta{$f'(2)=4$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · tangente]{Halla la recta tangente a $f(x)=x^{3}-2x$ en $x=1$.}
+\paso{1}$f(1)=1-2=-1$: el punto es $(1,-1)$.
+\paso{2}$f'(x)=3x^{2}-2$, así que $f'(1)=1$.
+\paso{3}$y-(-1)=1\,(x-1)\Rightarrow y=x-2$.
+\rpta{$y=x-2$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{La derivada mide cómo cambia una función. Con la regla de la potencia derivas cualquier
+polinomio, y con $f'(x)=0$ encuentras sus puntos de tangente horizontal.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{Deriva $f(x)=5x^{3}$.}
+\abierta{Deriva $f(x)=x^{2}-7x+2$.}
+\abierta{Deriva $f(x)=4$.}
+\abierta{Si $f(x)=x^{4}+3x$, calcula $f'(1)$.}
+\abierta{Halla la pendiente de la tangente a $y=x^{2}$ en $x=-3$.}
+\abierta{¿En qué $x$ tiene $f(x)=x^{2}-8x$ tangente horizontal?}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNI}{2}{Si $f(x)=x^{2}$, el valor de $f'(3)$ hallado por definición es:}
+  {\alt{a}{$3$} & \alt{b}{$6$} & \alt{c}{$9$} & \alt{d}{$0$} & \alt{e}{$1$}}
+\opcion{UNI}{2}{La derivada de $f(x)=3x^{4}-5x^{2}+7x-2$ es:}
+  {\alt{a}{$12x^{3}-10x+7$} & \alt{b}{$12x^{3}-10x-2$} & \alt{c}{$3x^{3}-5x+7$} & \alt{d}{$12x^{4}-10x^{2}+7$} & \alt{e}{$4x^{3}-2x+7$}}
+\opcion{UNI}{2}{Si $f(x)=2x^{3}-x^{2}+4$, el valor de $f'(-1)$ es:}
+  {\alt{a}{$6$} & \alt{b}{$8$} & \alt{c}{$-8$} & \alt{d}{$2$} & \alt{e}{$4$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{La recta tangente a $f(x)=x^{2}-4x+5$ en $x=3$ es:}
+  {\alt{a}{$y=2x-4$} & \alt{b}{$y=2x+4$} & \alt{c}{$y=x-1$} & \alt{d}{$y=4x-10$} & \alt{e}{$y=2x-2$}}
+\opcion{UNI}{3}{El punto de tangente horizontal de $f(x)=x^{2}-6x+10$ es:}
+  {\alt{a}{$(3,10)$} & \alt{b}{$(6,10)$} & \alt{c}{$(3,1)$} & \alt{d}{$(0,10)$} & \alt{e}{$(1,3)$}}
+\opcion{UNAC}{3}{Si el beneficio es $B(x)=-2x^{2}+240x-1000$, ¿cuántas unidades lo maximizan?}
+  {\alt{a}{$120$} & \alt{b}{$60$} & \alt{c}{$240$} & \alt{d}{$40$} & \alt{e}{$100$}}
+
+\begin{reto}
+Usa la definición de derivada para hallar $f'(4)$ si $f(x)=\sqrt{x}$.
+{\color{zCrema}\itshape Pista: racionaliza $\tfrac{\sqrt{4+h}-2}{h}$.}
+\end{reto}
+
+\claves{\cl{1}{$15x^{2}$}\cl{2}{$2x-7$}\cl{3}{$0$}\cl{4}{$7$}\cl{5}{$-6$}%
+\cl{6}{$x=4$}\cl{7}{B}\cl{8}{A}\cl{9}{B}\cl{10}{A}\cl{11}{C}\cl{12}{B}\cl{13}{$\tfrac14$}}
+\end{document}

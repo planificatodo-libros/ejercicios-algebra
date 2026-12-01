@@ -1,0 +1,111 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{23}{Máximo entero}{Parte IV · Ecuaciones e inecuaciones}
+  {Calcular el máximo entero de un número y resolver ecuaciones e inecuaciones con $\me{\ \cdot\ }$.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Definición}
+$\me{x}$ es el \textbf{mayor entero} que no supera a $x$:
+\formula{\me{x}=n\iff n\leq x<n+1,\quad n\in\mathbb{Z}}
+Ejemplos: $\me{3.7}=3$, \ $\me{5}=5$, \ $\me{-1.2}=-2$.
+\end{concepto}
+
+\begin{concepto}{Gráfica: una escalera}
+\centering
+\begin{tikzpicture}[scale=0.5,font=\scriptsize]
+  \draw[-{Stealth[length=4pt]},zTexto!70] (-3.4,0) -- (3.6,0) node[below] {$x$};
+  \draw[-{Stealth[length=4pt]},zTexto!70] (0,-2.6) -- (0,2.8) node[left] {$y$};
+  \foreach \n in {-2,...,2}{
+    \draw[zAzul,line width=1.2pt] (\n,\n) -- (\n+1,\n);
+    \fill[zAzul] (\n,\n) circle (3.5pt);
+    \draw[zAzul,fill=white,line width=0.7pt] (\n+1,\n) circle (3.5pt);}
+  \foreach \t in {-2,-1,1,2} {\node[below] at (\t,0) {$\t$}; \node[left] at (0,\t) {$\t$};}
+\end{tikzpicture}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Propiedades}
+\begin{puntos}
+\item $\me{x}\leq x<\me{x}+1$.
+\item $\me{x+k}=\me{x}+k$ \ si $k\in\mathbb{Z}$.
+\item $\me{x}\geq n\iff x\geq n$ \ ($n\in\mathbb{Z}$).
+\item $\me{x}<n\iff x<n$ \ ($n\in\mathbb{Z}$).
+\end{puntos}
+\end{concepto}
+
+\begin{cuidado}
+Con negativos, el máximo entero «baja»: $\me{-2.3}=-3$, no $-2$. Y en general $\me{2x}\neq2\me{x}$.
+\end{cuidado}
+
+\begin{concepto}{Ecuación $\me{f(x)}=n$}
+Se convierte en el «sándwich» $n\leq f(x)<n+1$, que se resuelve como una inecuación doble.
+\end{concepto}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · ecuación]{Resuelve $\me{2x-1}=3$.}
+\paso{1}Por definición: $3\leq 2x-1<4$.
+\paso{2}Sumamos $1$: $4\leq 2x<5$.
+\paso{3}Dividimos entre $2$: $2\leq x<\tfrac52$.
+\rpta{$\mathrm{CS}=\ca{2}{\tfrac52}$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · cambio de variable]{Resuelve $\me{x}^{2}-5\me{x}+6=0$.}
+\paso{1}Con $t=\me{x}$: $t^{2}-5t+6=0$, así que $t=2$ o $t=3$.
+\paso{2}$\me{x}=2\Rightarrow x\in\ca{2}{3}$; \ $\me{x}=3\Rightarrow x\in\ca{3}{4}$.
+\paso{3}Unimos ambos intervalos.
+\rpta{$\mathrm{CS}=\ca{2}{4}$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Toda igualdad con máximo entero es, en realidad, una doble desigualdad. Por eso sus
+soluciones suelen ser intervalos y no números sueltos.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{Calcula $\me{3.7}$.}
+\abierta{Calcula $\me{-1.2}$.}
+\abierta{Calcula $\me{\sqrt{10}}$.}
+\abierta{Resuelve $\me{x}=4$.}
+\abierta{Resuelve $\me{x+3}=1$.}
+\abierta{Calcula $\me{-\pi}+\me{\pi}$.}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNI}{2}{El valor de $\me{-2.3}$ es:}
+  {\alt{a}{$-3$} & \alt{b}{$-2$} & \alt{c}{$2$} & \alt{d}{$3$} & \alt{e}{$-2.3$}}
+\opcion{UNI}{2}{El conjunto solución de $\me{2x-1}=2$ es:}
+  {\alt{a}{$\ce{\tfrac{3}{2}}{2}$} & \alt{b}{$\ab{\tfrac{3}{2}}{2}$} & \alt{c}{$\ca{\tfrac{3}{2}}{2}$} & \alt{d}{$\ca{1}{2}$} & \alt{e}{$\{\tfrac{3}{2}\}$}}
+\opcion{UNMSM}{2}{El conjunto solución de $\me{\tfrac{x}{2}}=3$ es:}
+  {\alt{a}{$\ab{6}{8}$} & \alt{b}{$\ca{6}{8}$} & \alt{c}{$\ce{6}{8}$} & \alt{d}{$\ca{3}{4}$} & \alt{e}{$\ca{6}{7}$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{El conjunto solución de $\me{x}^{2}-3\me{x}+2=0$ es:}
+  {\alt{a}{$\ca{1}{3}$} & \alt{b}{$\ca{1}{2}$} & \alt{c}{$\{1,2\}$} & \alt{d}{$\ca{2}{3}$} & \alt{e}{$\ce{1}{2}$}}
+\opcion{UNMSM}{3}{¿Cuántos números enteros $x$ cumplen $\me{\tfrac{x}{3}}=2$?}
+  {\alt{a}{$2$} & \alt{b}{$3$} & \alt{c}{$4$} & \alt{d}{$6$} & \alt{e}{$9$}}
+\opcion{UNAC}{3}{Si $x=3.6$, calcula $\me{2x}-2\me{x}$.}
+  {\alt{a}{$0$} & \alt{b}{$1$} & \alt{c}{$2$} & \alt{d}{$-1$} & \alt{e}{$0.2$}}
+
+\begin{reto}
+Calcula $S=\me{\sqrt1}+\me{\sqrt2}+\me{\sqrt3}+\cdots+\me{\sqrt{15}}$.
+{\color{zCrema}\itshape Pista: agrupa los términos según el valor de $\me{\sqrt k}$.}
+\end{reto}
+
+\claves{\cl{1}{$3$}\cl{2}{$-2$}\cl{3}{$3$}\cl{4}{$\ca{4}{5}$}\cl{5}{$\ca{-2}{-1}$}%
+\cl{6}{$-1$}\cl{7}{A}\cl{8}{C}\cl{9}{B}\cl{10}{A}\cl{11}{B}\cl{12}{B}\cl{13}{$34$}}
+\end{document}

@@ -1,0 +1,116 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{24}{Relaciones}{Parte V · Funciones}
+  {Trabajar con pares ordenados y producto cartesiano, y hallar dominio, rango e inversa de una relación.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Par ordenado y producto cartesiano}
+\formula{(a,b)=(c,d)\iff a=c\ \wedge\ b=d}
+\formula{A\times B=\{(a,b):\ a\in A,\ b\in B\}}
+$n(A\times B)=n(A)\cdot n(B)$. \ El orden importa: $(1,2)\neq(2,1)$.
+\end{concepto}
+
+\begin{concepto}{Relación}
+Una \textbf{relación} de $A$ en $B$ es cualquier subconjunto $R\subseteq A\times B$.
+Hay $2^{\,n(A)\cdot n(B)}$ relaciones posibles.\par\vspace{3pt}
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \draw[zAzul,line width=0.6pt,fill=zAzulTinte] (0,0) ellipse (0.55 and 0.95);
+  \draw[zAzul,line width=0.6pt,fill=zAzulTinte] (2.4,0) ellipse (0.55 and 0.95);
+  \node at (0,1.15) {$A$}; \node at (2.4,1.15) {$B$};
+  \foreach \y/\l in {0.5/1,0/2,-0.5/4} \node (a\l) at (0,\y) {$\l$};
+  \foreach \y/\l in {0.35/3,-0.35/5} \node (b\l) at (2.4,\y) {$\l$};
+  \draw[-{Stealth[length=3pt]},zRojo] (a1) -- (b3); \draw[-{Stealth[length=3pt]},zRojo] (a2) -- (b5);
+  \draw[-{Stealth[length=3pt]},zRojo] (a4) -- (b3);
+\end{tikzpicture}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Dominio, rango e inversa}
+\begin{puntos}
+\item $\Dom(R)$: primeras componentes.
+\item $\Ran(R)$: segundas componentes.
+\item $R^{-1}=\{(b,a):\ (a,b)\in R\}$; \ $\Dom(R^{-1})=\Ran(R)$.
+\end{puntos}
+\end{concepto}
+
+\begin{concepto}{Propiedades en $A\times A$}
+\begin{tabla}{>{\raggedright\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}X}
+Reflexiva & $(a,a)\in R$ para todo $a\in A$\\
+Simétrica & $(a,b)\in R\Rightarrow(b,a)\in R$\\
+Transitiva & $(a,b),(b,c)\in R\Rightarrow(a,c)\in R$\\
+\end{tabla}
+Si cumple las tres es de \textbf{equivalencia}.
+\end{concepto}
+
+\begin{cuidado}
+Para que una relación sea reflexiva deben estar \emph{todos} los pares $(a,a)$, no solo algunos.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · relación por comprensión]{Si $A=\{1,2,3\}$ y $R=\{(x,y)\in A\times A:\ x<y\}$, halla $R$, $\Dom(R)$, $\Ran(R)$ y $R^{-1}$.}
+\paso{1}$R=\{(1,2),(1,3),(2,3)\}$.
+\paso{2}$\Dom(R)=\{1,2\}$ \ y \ $\Ran(R)=\{2,3\}$.
+\paso{3}$R^{-1}=\{(2,1),(3,1),(3,2)\}$.
+\rpta{$n(R)=3$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · igualdad de pares]{Si $(2a-1,\ b+3)=(5,\ 2b-1)$, halla $a+b$.}
+\paso{1}Primeras componentes: $2a-1=5\Rightarrow a=3$.
+\paso{2}Segundas: $b+3=2b-1\Rightarrow b=4$.
+\paso{3}$a+b=7$.
+\rpta{$7$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Una relación es un conjunto de pares. Para describirla, escribe sus pares por extensión:
+dominio, rango, inversa y propiedades se leen directamente de esa lista.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{Si $(x+2,\ 7)=(5,\ y-1)$, halla $x+y$.}
+\abierta{Si $A=\{1,2\}$ y $B=\{a,b,c\}$, escribe $A\times B$.}
+\abierta{Si $n(A)=4$ y $n(B)=5$, halla $n(A\times B)$.}
+\abierta{Halla el dominio y el rango de $R=\{(1,3),(2,5),(4,3)\}$.}
+\abierta{Escribe la inversa de la relación del ejercicio 4.}
+\abierta{¿Cuántas relaciones de $A$ en $B$ hay si $n(A)=n(B)=2$?}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNI}{2}{Si $A=\{1,2,3\}$ y $R=\{(1,2),(2,3),(3,1)\}$, entonces $\Dom(R)$ es:}
+  {\alt{a}{$\{1\}$} & \alt{b}{$\{1,2\}$} & \alt{c}{$\{1,2,3\}$} & \alt{d}{$\{2,3\}$} & \alt{e}{$\varnothing$}}
+\opcion{UNAC}{2}{Si $A=\{a,b\}$ y $B=\{1,2,3\}$, ¿cuántos pares tiene como máximo una relación de $A$ en $B$?}
+  {\alt{a}{$5$} & \alt{b}{$6$} & \alt{c}{$8$} & \alt{d}{$9$} & \alt{e}{$3$}}
+\opcion{UNMSM}{2}{La inversa de $R=\{(x,y)\in\mathbb{R}^{2}:\ y=3x-2\}$ es:}
+  {\alt{a}{$y=\tfrac{x+2}{3}$} & \alt{b}{$y=\tfrac{x-2}{3}$} & \alt{c}{$y=3x+2$} & \alt{d}{$y=\tfrac{x}{3}-2$} & \alt{e}{$y=-3x+2$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{Si $R\subseteq A\times B$ y $R^{-1}$ es su inversa, entonces $\Dom(R^{-1})$ es igual a:}
+  {\alt{a}{$\Dom(R)$} & \alt{b}{$\Ran(R)$} & \alt{c}{$A$} & \alt{d}{$B$} & \alt{e}{$A\cap B$}}
+\opcion{UNI}{3}{¿Cuál de las siguientes curvas \textbf{no} representa una función de $x$?}
+  {\alt{a}{$y=x^{2}$} & \alt{b}{$y=\sqrt{x}$} & \alt{c}{$x=y^{2}$} & \alt{d}{$y=|x|$} & \alt{e}{$y=\me{x}$}}
+\opcion[3]{UNMSM}{3}{En $A=\{1,2,3\}$, la relación $R=\{(1,1),(2,2),(3,3),(1,2),(2,1)\}$ es:}
+  {\alt{a}{solo reflexiva} & \alt{b}{reflexiva y no simétrica} & \alt{c}{de equivalencia}\\[2pt] \alt{d}{solo simétrica} & \alt{e}{no es transitiva} &}
+
+\begin{reto}
+Si $A=\{1,2,3,4\}$ y $R=\{(x,y)\in A\times A:\ x+y=5\}$, halla $n(R)$ y decide si $R=R^{-1}$.
+\end{reto}
+
+\claves{\cl{1}{$11$}\cl{2}{$\{(1,a),(1,b),(1,c),(2,a),(2,b),(2,c)\}$}\cl{3}{$20$}\cl{4}{$\{1,2,4\}$; $\{3,5\}$}%
+\cl{5}{$\{(3,1),(5,2),(3,4)\}$}\cl{6}{$16$}\cl{7}{C}\cl{8}{B}\cl{9}{A}\cl{10}{B}\cl{11}{C}\cl{12}{C}\cl{13}{$4$; sí}}
+\end{document}

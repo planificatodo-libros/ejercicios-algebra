@@ -1,0 +1,110 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{21}{Inecuaciones}{Parte IV · Ecuaciones e inecuaciones}
+  {Resolver inecuaciones lineales, cuadráticas, polinómicas y racionales con el método de los puntos críticos.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Método de los puntos críticos}
+\begin{puntos}
+\item \textbf{1.} Deja $0$ en un miembro y factoriza: $P(x)\gtrless0$.
+\item \textbf{2.} Los ceros de cada factor son los \emph{puntos críticos}; ubícalos en la recta.
+\item \textbf{3.} Con coeficientes principales positivos, los signos se alternan empezando con $+$ a la derecha.
+\item \textbf{4.} Elige las zonas según el sentido de la desigualdad.
+\end{puntos}
+\vspace{4pt}\centering
+\begin{tikzpicture}[x=0.85cm,font=\scriptsize]
+  \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]},zTexto!70] (-0.2,0) -- (5.2,0);
+  \draw[zAzul,line width=0.8pt,fill=white] (1.6,0) circle (2.5pt) node[below=3pt,text=zTexto] {$-2$};
+  \draw[zAzul,line width=0.8pt,fill=white] (3.6,0) circle (2.5pt) node[below=3pt,text=zTexto] {$3$};
+  \node[text=zVerdeZ,font=\bfseries] at (0.6,0.3) {$+$};
+  \node[text=zRojo,font=\bfseries] at (2.6,0.3) {$-$};
+  \node[text=zVerdeZ,font=\bfseries] at (4.5,0.3) {$+$};
+  \node[anchor=east,text=zAzulOsc] at (-0.3,0) {$(x+2)(x-3)$:};
+\end{tikzpicture}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Trinomio siempre positivo}
+\formula{ax^{2}+bx+c>0\ \ \forall x\in\mathbb{R}\iff a>0\ \wedge\ \Delta<0}
+\end{concepto}
+
+\begin{concepto}{Inecuaciones racionales}
+$\dfrac{P(x)}{Q(x)}\gtrless0$ se trata como un producto, pero los ceros del \textbf{denominador} siempre quedan
+\emph{excluidos} (extremo abierto).
+\end{concepto}
+
+\begin{concepto}{Inecuaciones irracionales}
+Primero exige radicando $\geq0$. Si ambos miembros son no negativos, puedes elevar al cuadrado.
+\end{concepto}
+
+\begin{cuidado}
+Nunca multipliques ambos miembros por una expresión con $x$ (puede ser negativa): pasa todo a un lado y resta.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · cuadrática]{Resuelve $x^{2}-x-6\leq0$.}
+\paso{1}Factorizamos: $(x+2)(x-3)\leq0$.
+\paso{2}Puntos críticos: $-2$ y $3$ (cerrados, por el $\leq$).
+\paso{3}Signos: $+,\ -,\ +$. Buscamos $\leq0$: la zona central.
+\rpta{$\mathrm{CS}=\ce{-2}{3}$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · racional]{Resuelve $\dfrac{x+3}{x-1}\geq0$.}
+\paso{1}Puntos críticos: $-3$ (numerador, cerrado) y $1$ (denominador, \emph{abierto}).
+\paso{2}Signos: $+,\ -,\ +$. Buscamos $\geq0$: zonas positivas.
+\paso{3}Incluimos $-3$ y excluimos $1$.
+\rpta{$\ac{-\infty}{-3}\cup\ab{1}{+\infty}$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Factorizar, ubicar puntos críticos y alternar signos: ese método resuelve casi todas las
+inecuaciones polinómicas y racionales. El denominador nunca se incluye.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y expresa el resultado como intervalo.}
+\begin{abiertas}[1.45cm]
+\abierta{$3x-4<2x+1$}
+\abierta{$x^{2}-9>0$}
+\abierta{$x^{2}-4x\leq0$}
+\abierta{$(x-1)(x+4)<0$}
+\abierta{$\dfrac{x-2}{x+3}>0$}
+\abierta{$x^{2}+2x+5>0$}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNI}{2}{El conjunto solución de $x^{2}-5x+6>0$ es:}
+  {\alt{a}{$\ab{2}{3}$} & \alt{b}{$\ab{-\infty}{2}\cup\ab{3}{+\infty}$} & \alt{c}{$\ce{2}{3}$} & \alt{d}{$\ab{-\infty}{3}$} & \alt{e}{$\mathbb{R}$}}
+\opcion{UNI}{2}{El conjunto solución de $\dfrac{x-1}{x+2}\leq 0$ es:}
+  {\alt{a}{$\ce{-2}{1}$} & \alt{b}{$\ab{-2}{1}$} & \alt{c}{$\ca{-2}{1}$} & \alt{d}{$\ac{-2}{1}$} & \alt{e}{$\ab{-\infty}{-2}\cup\ca{1}{+\infty}$}}
+\opcion{UNI}{2}{El conjunto solución de $\sqrt{x-1}<3$ es:}
+  {\alt{a}{$\ab{-\infty}{10}$} & \alt{b}{$\ce{1}{10}$} & \alt{c}{$\ca{1}{10}$} & \alt{d}{$\ab{1}{10}$} & \alt{e}{$\ca{1}{9}$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{El conjunto solución de $x^{3}-x\leq 0$ es:}
+  {\alt{a}{$\ce{0}{1}$} & \alt{b}{$\ce{-1}{1}$} & \alt{c}{$\ac{-\infty}{-1}\cup\ce{0}{1}$} & \alt{d}{$\ac{-\infty}{0}$} & \alt{e}{$\ce{-1}{0}$}}
+\opcion{UNI}{3}{Los valores de $m$ para que $x^{2}+mx+1>0$ se cumpla para todo real son:}
+  {\alt{a}{$m>2$} & \alt{b}{$m<-2$} & \alt{c}{$\ce{-2}{2}$} & \alt{d}{$\ab{-2}{2}$} & \alt{e}{$\mathbb{R}$}}
+\opcion{UNI}{3}{El conjunto solución de $\dfrac{x+1}{x-2}\geq 2$ es:}
+  {\alt{a}{$\ce{2}{5}$} & \alt{b}{$\ac{2}{5}$} & \alt{c}{$\ab{2}{5}$} & \alt{d}{$\ca{2}{5}$} & \alt{e}{$\ab{-\infty}{2}\cup\ca{5}{+\infty}$}}
+
+\begin{reto}
+Halla los valores de $m$ para los que $x^{2}-2mx+m+6>0$ se cumple para todo $x\in\mathbb{R}$.
+\end{reto}
+
+\claves{\cl{1}{$\ab{-\infty}{5}$}\cl{2}{$\ab{-\infty}{-3}\cup\ab{3}{+\infty}$}\cl{3}{$\ce{0}{4}$}\cl{4}{$\ab{-4}{1}$}%
+\cl{5}{$\ab{-\infty}{-3}\cup\ab{2}{+\infty}$}\cl{6}{$\mathbb{R}$}\cl{7}{B}\cl{8}{D}\cl{9}{C}\cl{10}{C}\cl{11}{D}\cl{12}{B}\cl{13}{$\ab{-2}{3}$}}
+\end{document}

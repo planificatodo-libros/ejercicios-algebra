@@ -1,0 +1,115 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{25}{Funciones}{Parte V · Funciones}
+  {Hallar dominio y rango de funciones, reconocer gráficas elementales y aplicar desplazamientos.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Función}
+Una \textbf{función} asigna a cada $x$ del dominio \emph{un único} $y=f(x)$.
+Gráficamente: toda recta vertical corta la gráfica a lo más una vez.
+\begin{puntos}
+\item $\Dom f$: valores de $x$ permitidos.
+\item $\Ran f$: valores que toma $y$.
+\end{puntos}
+\end{concepto}
+
+\begin{concepto}{Restricciones del dominio}
+\begin{tabla}{>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X}
+$\dfrac{P}{Q}$ & $Q\neq0$\\[6pt]
+$\sqrt[\text{par}]{R}$ & $R\geq0$\\[4pt]
+$\dfrac{1}{\sqrt{R}}$ & $R>0$\\
+\end{tabla}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Cuadrática y vértice}
+Para $f(x)=ax^{2}+bx+c$:
+\formula{h=-\frac{b}{2a},\qquad k=f(h)}
+Si $a>0$: $\Ran f=\ca{k}{+\infty}$ (mínimo).\par
+Si $a<0$: $\Ran f=\ac{-\infty}{k}$ (máximo).
+\end{concepto}
+
+\begin{concepto}{Transformaciones}
+\centering
+\begin{tikzpicture}[scale=0.5,font=\scriptsize]
+  \draw[-{Stealth[length=3pt]},zTexto!60] (-2.2,0) -- (5.2,0); \draw[-{Stealth[length=3pt]},zTexto!60] (0,-0.4) -- (0,4.4);
+  \draw[zAzul,line width=0.9pt,domain=-1.9:1.9,samples=40] plot (\x,{0.9*\x*\x});
+  \draw[zRojo,line width=0.9pt,domain=1.1:4.9,samples=40] plot (\x,{0.9*(\x-3)*(\x-3)+1});
+  \node[text=zAzul] at (-1.4,3.9) {$f(x)$}; \node[text=zRojo,anchor=west] at (4.2,3.9) {$f(x-3)+1$};
+  \draw[-{Stealth[length=3pt]},zTexto!70,dashed] (0.2,0.1) -- (2.8,0.95);
+\end{tikzpicture}\par\raggedright
+$f(x-h)+k$: se mueve $h$ a la derecha y $k$ hacia arriba. \ $-f(x)$: refleja en el eje $x$.
+\end{concepto}
+
+\begin{cuidado}
+$f(x-2)$ se desplaza a la \emph{derecha}, no a la izquierda.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · dominio]{Halla el dominio de $f(x)=\dfrac{\sqrt{x+2}}{x-1}$.}
+\paso{1}Radicando: $x+2\geq0\Rightarrow x\geq-2$.
+\paso{2}Denominador: $x-1\neq0\Rightarrow x\neq1$.
+\paso{3}Intersecamos ambas condiciones.
+\rpta{$\ca{-2}{1}\cup\ab{1}{+\infty}$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · rango]{Halla el rango de $f(x)=x^{2}-6x+5$.}
+\paso{1}$a=1>0$: la parábola tiene mínimo.
+\paso{2}$h=-\tfrac{-6}{2}=3$ \ y \ $k=f(3)=9-18+5=-4$.
+\paso{3}El menor valor es $-4$.
+\rpta{$\Ran f=\ca{-4}{+\infty}$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{El dominio se halla con las restricciones (denominador y raíz par); el rango de una cuadrática,
+con el vértice. Dibujar la gráfica casi siempre aclara ambos.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{Si $f(x)=3x-2$, calcula $f(4)$.}
+\abierta{Halla el dominio de $f(x)=\dfrac{1}{x+5}$.}
+\abierta{Halla el dominio de $f(x)=\sqrt{x-3}$.}
+\abierta{Halla el rango de $f(x)=x^{2}+1$.}
+\abierta{Halla el vértice de $f(x)=x^{2}-4x+7$.}
+\abierta{¿Es función $\{(1,2),(2,3),(1,4)\}$? Justifica.}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNI}{2}{El dominio de $f(x)=\sqrt{4-x^{2}}$ es:}
+  {\alt{a}{$\ce{-2}{2}$} & \alt{b}{$\ab{-2}{2}$} & \alt{c}{$\ca{0}{2}$} & \alt{d}{$\mathbb{R}-\{-2,2\}$} & \alt{e}{$\mathbb{R}$}}
+\opcion{UNI}{2}{El rango de $f(x)=x^{2}-4x+3$ es:}
+  {\alt{a}{$\ca{3}{+\infty}$} & \alt{b}{$\ca{0}{+\infty}$} & \alt{c}{$\ca{-1}{+\infty}$} & \alt{d}{$\ac{-\infty}{-1}$} & \alt{e}{$\mathbb{R}$}}
+\opcion{UNI}{2}{Si la gráfica de $f$ pasa por $(1,5)$ y $g(x)=f(x-2)+3$, ¿por qué punto pasa la gráfica de $g$?}
+  {\alt{a}{$(3,8)$} & \alt{b}{$(1,8)$} & \alt{c}{$(-1,2)$} & \alt{d}{$(3,2)$} & \alt{e}{$(-1,8)$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{El dominio de $f(x)=\dfrac{\sqrt{x-1}}{x-3}$ es:}
+  {\alt{a}{$\ca{1}{+\infty}$} & \alt{b}{$\ca{3}{+\infty}$} & \alt{c}{$\ab{1}{3}$} & \alt{d}{$\mathbb{R}-\{3\}$} & \alt{e}{$\ca{1}{3}\cup\ab{3}{+\infty}$}}
+\opcion{UNI}{3}{Si $f(x)=x^{2}-2x$ con dominio $\ce{0}{3}$, su rango es:}
+  {\alt{a}{$\ce{-1}{0}$} & \alt{b}{$\ce{0}{3}$} & \alt{c}{$\ce{-1}{3}$} & \alt{d}{$\ce{0}{9}$} & \alt{e}{$\ce{-1}{9}$}}
+\opcion{UNI}{3}{La altura de un objeto es $h(t)=20t-5t^{2}$ (m, $t$ en s). ¿En qué instante alcanza su altura máxima?}
+  {\alt{a}{$t=1$} & \alt{b}{$t=2$} & \alt{c}{$t=4$} & \alt{d}{$t=5$} & \alt{e}{$t=20$}}
+
+\begin{reto}
+Halla el rango de $f(x)=\dfrac{x+1}{x-2}$.
+{\color{zCrema}\itshape Pista: despeja $x$ en $y=\tfrac{x+1}{x-2}$ y mira qué valor de $y$ no está permitido.}
+\end{reto}
+
+\claves{\cl{1}{$10$}\cl{2}{$\mathbb{R}-\{-5\}$}\cl{3}{$\ca{3}{+\infty}$}\cl{4}{$\ca{1}{+\infty}$}\cl{5}{$(2,3)$}%
+\cl{6}{No: el $1$ tiene dos imágenes}\cl{7}{A}\cl{8}{C}\cl{9}{A}\cl{10}{E}\cl{11}{C}\cl{12}{B}\cl{13}{$\mathbb{R}-\{1\}$}}
+\end{document}

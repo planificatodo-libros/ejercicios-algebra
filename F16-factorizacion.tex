@@ -1,0 +1,114 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{16}{Factorización}{Parte III · Expresiones algebraicas}
+  {Factorizar polinomios con factor común, identidades, agrupación y el método del aspa, y contar sus factores primos.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Orden de ataque}
+\begin{puntos}
+\item \textbf{1. Factor común:} $5x^{2}-15x=5x(x-3)$.
+\item \textbf{2. Identidades:} ¿diferencia de cuadrados, trinomio cuadrado perfecto, suma o diferencia de cubos?
+\item \textbf{3. Agrupación:} $ax+ay+bx+by=(a+b)(x+y)$.
+\item \textbf{4. Aspa simple} para trinomios $ax^{2}+bx+c$.
+\item \textbf{5. Aspa doble} para polinomios de seis términos en $x$ e $y$.
+\end{puntos}
+\end{concepto}
+
+\begin{concepto}{Identidades para factorizar}
+\formula{a^{2}-b^{2}=(a+b)(a-b)}
+\formula{a^{2}\pm2ab+b^{2}=(a\pm b)^{2}}
+\formula{a^{3}\pm b^{3}=(a\pm b)(a^{2}\mp ab+b^{2})}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Aspa simple}
+Para $x^{2}+bx+c$ busca $m$ y $n$ con $m\cdot n=c$ \ y \ $m+n=b$:
+\formula{x^{2}+bx+c=(x+m)(x+n)}
+Para $ax^{2}+bx+c$, descompón $a$ y $c$ y comprueba que la suma de productos cruzados dé $bx$.
+\end{concepto}
+
+\begin{concepto}{Factores primos}
+Un \textbf{factor primo} es un factor que no se puede factorizar más (en $\mathbb{Q}$). Las constantes no cuentan.\par
+$2x(x-2)(x+2)$ tiene $3$ factores primos: $x$, $x-2$ y $x+2$.
+\end{concepto}
+
+\begin{cuidado}
+$x^{2}+4$ \emph{no} se factoriza en $\mathbb{R}$: la suma de cuadrados no es un producto notable.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · aspa simple]{Factoriza $x^{2}-5x-14$.}
+\paso{1}Buscamos dos números con producto $-14$ y suma $-5$.
+\paso{2}Los pares de $-14$: $(1,-14)$, $(-1,14)$, $(2,-7)$, $(-2,7)$.
+\paso{3}$2+(-7)=-5$. \checkmark
+\rpta{$(x+2)(x-7)$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · aspa con $a\neq1$]{Factoriza $6x^{2}+x-2$.}
+\paso{1}Descomponemos $6x^{2}=(3x)(2x)$ \ y \ $-2=(2)(-1)$:\par
+\centering
+\begin{tikzpicture}[font=\small,x=1.2cm,y=0.5cm]
+  \node (a1) at (0,0) {$3x$}; \node (b1) at (1,0) {$+2$};
+  \node (a2) at (0,-1) {$2x$}; \node (b2) at (1,-1) {$-1$};
+  \draw[zRojo,line width=0.6pt] (a1) -- (b2) (a2) -- (b1);
+  \node[anchor=west,font=\scriptsize] at (1.35,0) {$2\cdot2x=\phantom{-}4x$};
+  \node[anchor=west,font=\scriptsize] at (1.35,-1) {$3x\cdot(-1)=-3x$};
+\end{tikzpicture}\par\raggedright
+\paso{2}Suma de cruzados: $4x-3x=x$. \checkmark
+\paso{3}Leemos en horizontal.
+\rpta{$(3x+2)(2x-1)$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Comprueba siempre multiplicando los factores. Y antes de cualquier método, busca un factor
+común: simplifica todo lo que viene después.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Factoriza.}
+\begin{abiertas}[1.45cm]
+\abierta{$5x^{2}-15x$}
+\abierta{$x^{2}-81$}
+\abierta{$x^{2}+10x+25$}
+\abierta{$x^{2}+x-12$}
+\abierta{$ax+ay+bx+by$}
+\abierta{$x^{3}-27$}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNI}{2}{Factoriza $2x^{3}-8x$ e indica la suma de sus factores primos.}
+  {\alt{a}{$4x$} & \alt{b}{$3x+2$} & \alt{c}{$2x$} & \alt{d}{$3x$} & \alt{e}{$x$}}
+\opcion{UNI}{2}{Halla la suma de los factores primos de $x^{2}-2x-35$.}
+  {\alt{a}{$2x+2$} & \alt{b}{$2x-2$} & \alt{c}{$2x-12$} & \alt{d}{$2x+12$} & \alt{e}{$2x$}}
+\opcion{UNMSM}{2}{Factoriza $3x^{2}+10x+3$ e indica un factor primo.}
+  {\alt{a}{$3x+3$} & \alt{b}{$x+1$} & \alt{c}{$3x-1$} & \alt{d}{$3x+1$} & \alt{e}{$x-3$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{¿Cuántos factores primos tiene $x^{4}-16$?}
+  {\alt{a}{$2$} & \alt{b}{$3$} & \alt{c}{$4$} & \alt{d}{$1$} & \alt{e}{$6$}}
+\opcion{UNI}{3}{Si $x^{2}+bx+18=(x+m)(x+n)$ con $m$ y $n$ enteros positivos, ¿cuántos valores distintos puede tomar $b$?}
+  {\alt{a}{$6$} & \alt{b}{$2$} & \alt{c}{$4$} & \alt{d}{$9$} & \alt{e}{$3$}}
+\opcion{UNMSM}{3}{Factoriza $x^{2}+3xy+2y^{2}+4x+7y+3$ e indica un factor primo.}
+  {\alt{a}{$x+2y+3$} & \alt{b}{$x+2y+1$} & \alt{c}{$x+y+1$} & \alt{d}{$x+3y+1$} & \alt{e}{$2x+y+1$}}
+
+\begin{reto}
+Factoriza $x^{4}-10x^{2}+9$ y halla la suma de sus factores primos.
+{\color{zCrema}\itshape Pista: aplica aspa simple tomando $x^{2}$ como variable.}
+\end{reto}
+
+\claves{\cl{1}{$5x(x-3)$}\cl{2}{$(x+9)(x-9)$}\cl{3}{$(x+5)^{2}$}\cl{4}{$(x+4)(x-3)$}%
+\cl{5}{$(a+b)(x+y)$}\cl{6}{$(x-3)(x^{2}+3x+9)$}\cl{7}{D}\cl{8}{B}\cl{9}{D}\cl{10}{B}\cl{11}{E}\cl{12}{B}\cl{13}{$4x$}}
+\end{document}

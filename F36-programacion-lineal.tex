@@ -1,0 +1,117 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{36}{Programación lineal}{Parte VI · Matrices, sistemas y sucesiones}
+  {Plantear un problema de programación lineal, graficar su región factible y hallar el óptimo en los vértices.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Elementos del modelo}
+\begin{puntos}
+\item \textbf{Variables de decisión:} $x$, $y$ (cantidades a elegir).
+\item \textbf{Función objetivo:} $Z=ax+by$ (ganancia, costo\ldots).
+\item \textbf{Restricciones:} desigualdades lineales, incluidas $x\geq0$, $y\geq0$.
+\item \textbf{Región factible:} puntos que cumplen todas las restricciones.
+\end{puntos}
+\end{concepto}
+
+\begin{concepto}{Teorema fundamental}
+Si la región factible es un polígono (acotada y no vacía), el máximo y el mínimo de $Z$ se alcanzan en uno de sus \textbf{vértices}.
+\end{concepto}
+
+\begin{concepto}{Método de los vértices}
+\begin{puntos}
+\item \textbf{1.} Grafica cada restricción como recta.
+\item \textbf{2.} Sombrea la región que cumple todas.
+\item \textbf{3.} Halla los vértices (intersecciones de rectas).
+\item \textbf{4.} Evalúa $Z$ en cada vértice y compara.
+\end{puntos}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Región del ejemplo 1}
+\centering
+\begin{tikzpicture}[scale=0.62,font=\scriptsize]
+  \fill[zAzul!22] (0,0) -- (3,0) -- (3,2) -- (1,4) -- (0,4) -- cycle;
+  \draw[-{Stealth[length=3pt]},zTexto!60] (-0.3,0) -- (5.8,0) node[below] {$x$};
+  \draw[-{Stealth[length=3pt]},zTexto!60] (0,-0.3) -- (0,5.8) node[left] {$y$};
+  \draw[zRojo,line width=0.7pt] (0,5) -- (5,0) node[above right=-2pt] {$x+y=5$};
+  \draw[zAzulOsc,line width=0.7pt] (3,-0.2) -- (3,5.2) node[above] {$x=3$};
+  \draw[zVerdeZ,line width=0.7pt] (-0.2,4) -- (5.2,4) node[right] {$y=4$};
+  \foreach \p/\l/\a in {{(0,0)}/{(0,0)}/below left,{(3,0)}/{(3,0)}/below,{(3,2)}/{(3,2)}/right,{(1,4)}/{(1,4)}/above,{(0,4)}/{(0,4)}/left}
+    {\fill[zRojo] \p circle (2.6pt); \node[\a=1pt] at \p {\l};}
+  \foreach \t in {1,...,5} {\draw[zTexto!40] (\t,0.06) -- (\t,-0.06); \draw[zTexto!40] (0.06,\t) -- (-0.06,\t);}
+\end{tikzpicture}
+\end{concepto}
+
+\begin{cuidado}
+Para hallar un vértice, resuelve el sistema formado por las \emph{dos} rectas que se cortan allí; no lo leas «a ojo» del gráfico.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · vértices]{Maximiza $Z=2x+3y$ sujeto a $x+y\leq5$, $x\leq3$, $y\leq4$, $x,y\geq0$.}
+\paso{1}Vértices: $(0,0)$, $(3,0)$, $(3,2)$, $(1,4)$, $(0,4)$.
+\paso{2}$Z$: \ $0$, \ $6$, \ $12$, \ $\mathbf{14}$, \ $12$.
+\paso{3}El mayor valor está en $(1,4)$.
+\rpta{$Z_{\max}=14$ en $(1,4)$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · modelación]{Un taller hace mesas ($x$) y sillas ($y$). Una mesa usa $2$ h y una silla $1$ h; hay $40$ h. Debe hacer al menos $5$ mesas. Gana S/\,50 por mesa y S/\,30 por silla.}
+\paso{1}Máx.\ $Z=50x+30y$; \ $2x+y\leq40$, \ $x\geq5$, \ $y\geq0$.
+\paso{2}Vértices: $(5,0)$, $(20,0)$, $(5,30)$.
+\paso{3}$Z$: $250$, $1000$, $\mathbf{1150}$.
+\rpta{$5$ mesas y $30$ sillas}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Plantear bien el modelo es la mitad del problema: identifica qué se decide, qué se optimiza y
+qué limita. El óptimo siempre se busca en los vértices de la región.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{¿El punto $(2,1)$ cumple $x+y\leq4$ y $x-y\geq0$?}
+\abierta{Evalúa $Z=4x+5y$ en el punto $(3,2)$.}
+\abierta{Halla los vértices de la región $x\geq0$, $y\geq0$, $x+y\leq6$.}
+\abierta{Maximiza $Z=x+2y$ en la región del ejercicio 3.}
+\abierta{Halla el punto de corte de $x+y=8$ y $x-y=2$.}
+\abierta{Minimiza $Z=3x+y$ en la región $x+y\geq4$, $x,y\geq0$.}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNI}{2}{El punto de corte de $x+y=4$ y $x+3y=6$ es:}
+  {\alt{a}{$(1,3)$} & \alt{b}{$(0,2)$} & \alt{c}{$(2,2)$} & \alt{d}{$(4,0)$} & \alt{e}{$(3,1)$}}
+\opcion{UNI}{2}{El máximo de $Z=3x+2y$ sobre $x+y\leq 4$, $x+3y\leq 6$, $x,y\geq 0$ es:}
+  {\alt{a}{$12$} & \alt{b}{$11$} & \alt{c}{$4$} & \alt{d}{$14$} & \alt{e}{$18$}}
+\opcion{UNMSM}{2}{¿Qué punto pertenece a la región $x+2y\leq8$, $x\geq0$, $y\geq0$?}
+  {\alt{a}{$(2,3)$} & \alt{b}{$(4,3)$} & \alt{c}{$(-1,2)$} & \alt{d}{$(6,2)$} & \alt{e}{$(0,5)$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{El mínimo de $Z=2x+5y$ sobre $x+y\geq 6$, $x+3y\geq 9$, $x,y\geq 0$ es:}
+  {\alt{a}{$15$} & \alt{b}{$24$} & \alt{c}{$18$} & \alt{d}{$16.5$} & \alt{e}{$30$}}
+\opcion{UNI}{3}{El máximo de $Z=5x+4y$ sobre $x+y\leq6$, $2x+y\leq10$, $x,y\geq0$ es:}
+  {\alt{a}{$25$} & \alt{b}{$24$} & \alt{c}{$28$} & \alt{d}{$30$} & \alt{e}{$32$}}
+\opcion[3]{UNMSM}{3}{Si la región factible es un polígono no vacío, el óptimo de $Z=ax+by$ se alcanza:}
+  {\alt{a}{en el centro de la región} & \alt{b}{en un vértice} & \alt{c}{fuera de la región}\\[2pt] \alt{d}{en el origen siempre} & \alt{e}{en ningún punto} &}
+
+\begin{reto}
+Una dieta usa dos alimentos. $A$ cuesta S/\,2 por unidad y aporta $3$ g de proteína y $1$ g de grasa;
+$B$ cuesta S/\,3 y aporta $2$ g de proteína y $2$ g de grasa. Se necesitan al menos $12$ g de proteína y $8$ g de grasa.
+¿Cuál es el costo mínimo?
+\end{reto}
+
+\claves{\cl{1}{Sí}\cl{2}{$22$}\cl{3}{$(0,0),(6,0),(0,6)$}\cl{4}{$12$ en $(0,6)$}\cl{5}{$(5,3)$}%
+\cl{6}{$4$ en $(0,4)$}\cl{7}{E}\cl{8}{A}\cl{9}{A}\cl{10}{D}\cl{11}{C}\cl{12}{B}\cl{13}{S/\,13, con $2$ de $A$ y $3$ de $B$}}
+\end{document}

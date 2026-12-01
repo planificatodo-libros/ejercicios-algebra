@@ -1,0 +1,108 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{12}{Polinomios: grado y polinomios especiales}{Parte III · Expresiones algebraicas}
+  {Hallar grados, valores numéricos, suma de coeficientes y término independiente, y reconocer polinomios especiales.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Grado}
+\begin{puntos}
+\item \textbf{Grado relativo} a una variable: su mayor exponente.
+\item \textbf{Grado absoluto} de un monomio: suma de sus exponentes. De un polinomio: el mayor de sus términos.
+\end{puntos}
+En $3x^{4}y^{2}z$: \ $\mathrm{GR}(x)=4$, \ $\mathrm{GR}(y)=2$, \ $\mathrm{GA}=7$.
+\end{concepto}
+
+\begin{concepto}{Grado de las operaciones}
+\begin{tabla}{>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X}
+Producto $PQ$ & $\grado P+\grado Q$\\
+Potencia $P^{n}$ & $n\cdot\grado P$\\
+Composición $P(Q)$ & $\grado P\cdot\grado Q$\\
+Suma $P+Q$ & a lo más el mayor\\
+\end{tabla}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Valores especiales}
+\formula{\text{Suma de coeficientes}=P(1)}
+\formula{\text{Término independiente}=P(0)}
+\end{concepto}
+
+\begin{concepto}{Polinomios especiales}
+\begin{puntos}
+\item \textbf{Homogéneo:} todos sus términos tienen el mismo grado.
+\item \textbf{Completo:} aparecen todos los exponentes desde $0$ hasta el grado; tiene $\grado+1$ términos.
+\item \textbf{Idénticos:} $P\equiv Q$ si sus coeficientes correspondientes son iguales.
+\end{puntos}
+\end{concepto}
+
+\begin{cuidado}
+Para hallar $P(x)$ a partir de $P(x-1)$, haz el \textbf{cambio de variable} $x-1=t$, despeja $x=t+1$ y sustituye.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · valores especiales]{Si $P(x)=(2x-1)^{3}+(x+2)^{2}$, halla la suma de coeficientes y el término independiente.}
+\paso{1}Suma de coeficientes: $P(1)=1^{3}+3^{2}=10$.
+\paso{2}Término independiente: $P(0)=(-1)^{3}+2^{2}=3$.
+\paso{3}No fue necesario desarrollar el polinomio.
+\rpta{$10$ \ y \ $3$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · cambio de variable]{Si $P(x+1)=3x-2$, halla $P(x)$.}
+\paso{1}Llamamos $t=x+1$, así que $x=t-1$.
+\paso{2}$P(t)=3(t-1)-2=3t-5$.
+\paso{3}Cambiamos el nombre de la variable: $P(x)=3x-5$.
+\rpta{$P(x)=3x-5$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{$P(1)$ y $P(0)$ ahorran desarrollos largos. El grado de un producto se \emph{suma}; el de una
+potencia o una composición se \emph{multiplica}.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{Halla el grado de $P(x)=5x^{4}-3x^{7}+x-2$.}
+\abierta{Halla $\mathrm{GR}(x)$, $\mathrm{GR}(y)$ y $\mathrm{GA}$ de $\;-2x^{5}y^{3}$.}
+\abierta{Si $P(x)=x^{2}-3x+5$, calcula $P(2)$.}
+\abierta{Halla la suma de coeficientes de $(x+2)^{3}$.}
+\abierta{Halla el término independiente de $(x-3)^{2}(x+1)$.}
+\abierta{Halla el grado de $(x^{3}+1)^{4}$.}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNI}{2}{Si $P(x-1)=2x+3$, entonces $P(x)$ es igual a:}
+  {\alt{a}{$2x+1$} & \alt{b}{$2x+3$} & \alt{c}{$2x+5$} & \alt{d}{$2x-1$} & \alt{e}{$x+5$}}
+\opcion{UNI}{2}{Si $P(2x+1)=4x^{2}+8x$, entonces $P(3)$ vale:}
+  {\alt{a}{$8$} & \alt{b}{$12$} & \alt{c}{$10$} & \alt{d}{$14$} & \alt{e}{$16$}}
+\opcion{UNI}{2}{La suma de coeficientes de $P(x)=(3x-2)^{5}$ es:}
+  {\alt{a}{$1$} & \alt{b}{$-1$} & \alt{c}{$-32$} & \alt{d}{$32$} & \alt{e}{$243$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{El grado de $\left(x^{2}+1\right)^{5}\left(x^{3}-2\right)^{4}$ es:}
+  {\alt{a}{$17$} & \alt{b}{$20$} & \alt{c}{$26$} & \alt{d}{$24$} & \alt{e}{$22$}}
+\opcion{UNI}{3}{Si $P(x-2)=x^{2}-4x+7$, entonces $P(x)$ es igual a:}
+  {\alt{a}{$x^{2}-3$} & \alt{b}{$x^{2}+3$} & \alt{c}{$x^{2}+4x+3$} & \alt{d}{$x^{2}-4x+7$} & \alt{e}{$x^{2}+7$}}
+\opcion{UNI}{3}{Si $P(x,y)=x^{a}y^{3}+x^{2}y^{b}$ es homogéneo de grado $7$, entonces $a+b$ vale:}
+  {\alt{a}{$7$} & \alt{b}{$8$} & \alt{c}{$10$} & \alt{d}{$9$} & \alt{e}{$11$}}
+
+\begin{reto}
+El polinomio $P(x)=x^{a-2}+2x^{b+1}+3x^{c-1}+4$ es completo y está ordenado en forma decreciente. Halla $a+b+c$.
+\end{reto}
+
+\claves{\cl{1}{$7$}\cl{2}{$5$; $3$; $8$}\cl{3}{$3$}\cl{4}{$27$}\cl{5}{$9$}%
+\cl{6}{$12$}\cl{7}{C}\cl{8}{B}\cl{9}{A}\cl{10}{E}\cl{11}{B}\cl{12}{D}\cl{13}{$8$}}
+\end{document}

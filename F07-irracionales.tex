@@ -1,0 +1,105 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{07}{Números irracionales}{Parte II · Conjuntos numéricos}
+  {Reconocer números irracionales, simplificar radicales y ubicar raíces entre enteros y décimas.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Definición}
+Un número es \textbf{irracional} si su expresión decimal es infinita y \emph{no periódica}; no se puede escribir como $\tfrac{a}{b}$.
+\formula{\sqrt2=1.41421\ldots\qquad \pi=3.14159\ldots\qquad \varphi=\tfrac{1+\sqrt5}{2}}
+$\sqrt{n}$ ($n\in\mathbb{N}$) es irracional si $n$ \textbf{no} es cuadrado perfecto.
+\end{concepto}
+
+\begin{concepto}{Teoremas de cierre}
+Si $r\in\mathbb{Q}$, $r\neq 0$, y $t\in\mathbb{I}$:
+\formula{r+t\in\mathbb{I}\qquad r\cdot t\in\mathbb{I}}
+Pero dos irracionales pueden dar un racional: $\sqrt2\cdot\sqrt8=4$ y $\sqrt3+(-\sqrt3)=0$.
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Simplificar radicales}
+Extrae el mayor cuadrado perfecto:
+\formula{\sqrt{72}=\sqrt{36\cdot2}=6\sqrt2}
+Solo se suman radicales \emph{semejantes}: $2\sqrt3+5\sqrt3=7\sqrt3$.
+\formula{(\sqrt a+\sqrt b)(\sqrt a-\sqrt b)=a-b}
+\end{concepto}
+
+\begin{concepto}{Ubicar una raíz}
+Si $n^{2}<N<(n+1)^{2}$, entonces $n<\sqrt N<n+1$.\par\vspace{2pt}
+\centering
+\begin{tikzpicture}[x=1.3cm,font=\scriptsize]
+  \draw[-{Stealth[length=4pt]},zTexto!70] (-0.2,0) -- (3.3,0);
+  \foreach \t/\l in {0/6,1/7,2/8,3/9} \draw[zTexto!60] (\t,0.08) -- (\t,-0.08) node[below=1pt] {$\l$};
+  \fill[zRojo] (1.42,0) circle (2.2pt) node[above=2pt,text=zRojo] {$\sqrt{55}\approx7.42$};
+  \node[below=9pt,text=zTexto!70] at (1,0) {$49$}; \node[below=9pt,text=zTexto!70] at (2,0) {$64$};
+\end{tikzpicture}
+\end{concepto}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · ubicación]{¿Entre qué enteros y entre qué décimas consecutivas está $\sqrt{55}$?}
+\paso{1}$7^{2}=49<55<64=8^{2}$, así que $7<\sqrt{55}<8$.
+\paso{2}$7.4^{2}=54.76<55$ \ y \ $7.5^{2}=56.25>55$.
+\paso{3}Luego $7.4<\sqrt{55}<7.5$.
+\rpta{$7$ y $8$;\ \ $7.4$ y $7.5$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · simplificación]{Simplifica $\sqrt{12}+\sqrt{27}-\sqrt{48}$.}
+\estrategia{llevar todo a radicales semejantes.}
+\paso{1}$\sqrt{12}=2\sqrt3$,\ \ $\sqrt{27}=3\sqrt3$,\ \ $\sqrt{48}=4\sqrt3$.
+\paso{2}$(2+3-4)\sqrt3=\sqrt3$.
+\paso{3}El resultado es irracional.
+\rpta{$\sqrt3$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Antes de decidir si un número es irracional, simplifícalo: $\sqrt2\cdot\sqrt8$,
+$\tfrac{\sqrt{50}}{\sqrt2}$ o $(\sqrt5-1)(\sqrt5+1)$ son racionales disfrazados.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{¿$\sqrt{45}$ es racional o irracional? Justifica.}
+\abierta{Simplifica $\sqrt{72}$.}
+\abierta{¿Entre qué enteros consecutivos está $\sqrt{30}$?}
+\abierta{Calcula $(\sqrt7+\sqrt2)(\sqrt7-\sqrt2)$.}
+\abierta{Simplifica $\sqrt{18}+\sqrt{8}$.}
+\abierta{Da dos irracionales cuya suma sea un número racional.}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNMSM}{2}{¿Cuántos de los números $\sqrt{16},\ \sqrt{18},\ \sqrt{0.25},\ \sqrt{\tfrac{8}{2}},\ \sqrt{12}$ son irracionales?}
+  {\alt{a}{$2$} & \alt{b}{$5$} & \alt{c}{$3$} & \alt{d}{$1$} & \alt{e}{$4$}}
+\opcion{UNI}{2}{¿Entre qué dos enteros consecutivos está $\sqrt{90}$?}
+  {\alt{a}{$8$ y $9$} & \alt{b}{$9$ y $10$} & \alt{c}{$10$ y $11$} & \alt{d}{$44$ y $46$} & \alt{e}{$29$ y $31$}}
+\opcion{UNAC}{2}{¿Cuál de los siguientes números es irracional?}
+  {\alt{a}{$\sqrt{9}+1$} & \alt{b}{$0.\overline{12}$} & \alt{c}{$\tfrac{22}{7}$} & \alt{d}{$\sqrt{2}\cdot\sqrt{8}$} & \alt{e}{$\sqrt{2}+1$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNMSM}{3}{¿Para cuántos enteros $n$, con $1\le n\le50$, el número $\sqrt{n}$ es irracional?}
+  {\alt{a}{$43$} & \alt{b}{$7$} & \alt{c}{$50$} & \alt{d}{$44$} & \alt{e}{$42$}}
+\opcion{UNI}{3}{Si $x=\sqrt{2}+\sqrt{3}$, ¿cuál es el valor de $x^{4}-10x^{2}$?}
+  {\alt{a}{$1$} & \alt{b}{$25$} & \alt{c}{$0$} & \alt{d}{$-25$} & \alt{e}{$-1$}}
+\opcion{UNMSM}{3}{Si $a=\sqrt{12}$ y $b=\sqrt{27}$, halla $\dfrac{a\,b}{a+b}$.}
+  {\alt{a}{$\tfrac{18}{5}$} & \alt{b}{$\tfrac{6\sqrt3}{5}$} & \alt{c}{$\tfrac{6}{5}$} & \alt{d}{$\sqrt{3}$} & \alt{e}{$\tfrac{18}{39}$}}
+
+\begin{reto}
+El número de oro $\varphi=\tfrac{1+\sqrt5}{2}$ cumple $\varphi^{2}=\varphi+1$. Escribe $\varphi^{4}$ en la forma $a\varphi+b$, con $a,b\in\mathbb{Z}$, y halla $a+b$.
+\end{reto}
+
+\claves{\cl{1}{Irracional ($3\sqrt5$)}\cl{2}{$6\sqrt2$}\cl{3}{$5$ y $6$}\cl{4}{$5$}\cl{5}{$5\sqrt2$}%
+\cl{6}{p.\,ej. $1+\sqrt2$ y $1-\sqrt2$}\cl{7}{A}\cl{8}{B}\cl{9}{E}\cl{10}{A}\cl{11}{E}\cl{12}{B}\cl{13}{$\varphi^{4}=3\varphi+2$; $5$}}
+\end{document}

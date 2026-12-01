@@ -1,0 +1,118 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{35}{Sistemas lineales}{Parte VI · Matrices, sistemas y sucesiones}
+  {Resolver sistemas lineales por reducción y por Cramer, y clasificarlos según su número de soluciones.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Clasificación}
+\centering
+\begin{tikzpicture}[scale=0.38,font=\tiny]
+  \foreach \s/\t/\c in {0/compatible\\determinado/zVerdeZ,5.4/incompatible/zRojo,10.8/compatible\\indeterminado/zAzul}{
+    \begin{scope}[xshift=\s cm]
+      \draw[zTexto!40] (-0.2,0) -- (4,0) (0,-0.2) -- (0,3.6);
+      \node[align=center,text=\c,font=\scriptsize] at (1.9,-1.1) {\t};
+    \end{scope}}
+  \draw[zAzul,line width=0.8pt] (0.2,0.4) -- (3.8,3.2); \draw[zRojo,line width=0.8pt] (0.2,3.2) -- (3.8,0.6);
+  \fill[zVerdeZ] (2,1.82) circle (5pt);
+  \draw[zAzul,line width=0.8pt] (5.6,0.4) -- (9.2,2.6); \draw[zRojo,line width=0.8pt] (5.6,1.4) -- (9.2,3.6);
+  \draw[zAzul,line width=1.8pt] (11,0.4) -- (14.6,3.2); \draw[zRojo,line width=0.7pt,dashed] (11,0.4) -- (14.6,3.2);
+\end{tikzpicture}\par\raggedright
+\begin{puntos}
+\item \textbf{CD:} una solución (rectas que se cortan).
+\item \textbf{I:} ninguna (rectas paralelas).
+\item \textbf{CI:} infinitas (la misma recta).
+\end{puntos}
+\end{concepto}
+
+\begin{concepto}{Criterio para $2\times2$}
+\formula{\frac{a_{1}}{a_{2}}\neq\frac{b_{1}}{b_{2}}\ \Rightarrow\ \text{CD}}
+Si $\tfrac{a_{1}}{a_{2}}=\tfrac{b_{1}}{b_{2}}$: es CI cuando también $=\tfrac{c_{1}}{c_{2}}$, e I en caso contrario.
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Métodos}
+\begin{puntos}
+\item \textbf{Sustitución:} despeja una variable y reemplázala.
+\item \textbf{Reducción:} suma o resta ecuaciones para eliminar una variable.
+\item \textbf{Gauss:} escalona la matriz ampliada ($3\times3$).
+\end{puntos}
+\end{concepto}
+
+\begin{concepto}{Regla de Cramer}
+Para $a_{1}x+b_{1}y=c_{1}$, \ $a_{2}x+b_{2}y=c_{2}$:
+\formula{\Delta=\begin{vmatrix}a_{1}&b_{1}\\a_{2}&b_{2}\end{vmatrix},\quad x=\frac{\Delta_{x}}{\Delta},\quad y=\frac{\Delta_{y}}{\Delta}}
+$\Delta_{x}$: cambia la columna de $x$ por la de términos independientes.
+\end{concepto}
+
+\begin{cuidado}
+Cramer solo sirve si $\Delta\neq0$. Si $\Delta=0$, el sistema es CI o I.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · reducción]{Resuelve $\begin{cases}3x+2y=12\\ x-y=-1\end{cases}$}
+\paso{1}Multiplicamos la segunda por $2$: $2x-2y=-2$.
+\paso{2}Sumamos: $5x=10\Rightarrow x=2$.
+\paso{3}En la segunda: $2-y=-1\Rightarrow y=3$.
+\rpta{$(x,y)=(2,3)$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · Cramer]{Resuelve $\begin{cases}2x-y=5\\ x+3y=-1\end{cases}$}
+\paso{1}$\Delta=2\cdot3-(-1)(1)=7$.
+\paso{2}$\Delta_{x}=\begin{vmatrix}5&-1\\-1&3\end{vmatrix}=14$, \ $\Delta_{y}=\begin{vmatrix}2&5\\1&-1\end{vmatrix}=-7$.
+\paso{3}$x=\tfrac{14}{7}=2$, \ $y=\tfrac{-7}{7}=-1$.
+\rpta{$(2,\,-1)$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Verifica siempre la solución en \emph{las dos} ecuaciones originales. Y si las rectas tienen la misma
+pendiente, el sistema no tiene solución única.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[0.9cm]
+\abierta{$\begin{cases}x+y=10\\ x-y=4\end{cases}$}
+\abierta{$\begin{cases}2x+y=7\\ x=y+2\end{cases}$}
+\abierta{Calcula $\Delta$ para $\begin{cases}3x+2y=1\\ x-4y=5\end{cases}$}
+\abierta{Clasifica $\begin{cases}x+2y=3\\ 2x+4y=6\end{cases}$}
+\abierta{Clasifica $\begin{cases}x-y=1\\ x-y=4\end{cases}$}
+\abierta{Dos números suman $25$ y su diferencia es $7$. Hállalos.}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNI}{2}{La solución del sistema $2x+3y=7$, \ $x-y=1$ es:}
+  {\alt{a}{$(1,2)$} & \alt{b}{$(2,-1)$} & \alt{c}{$(3,1)$} & \alt{d}{$(1,1)$} & \alt{e}{$(2,1)$}}
+\opcion[3]{UNI}{2}{El sistema $x+y=2$, \ $2x+2y=5$ es:}
+  {\alt{a}{compatible determinado} & \alt{b}{compatible indeterminado} & \alt{c}{incompatible}\\[2pt] \alt{d}{homogéneo} & \alt{e}{de rango $2$} &}
+\opcion{UNI}{2}{El sistema $x+y=1$, \ $2x+2y=k$ es compatible indeterminado cuando:}
+  {\alt{a}{$k=2$} & \alt{b}{$k=1$} & \alt{c}{$k=0$} & \alt{d}{$k\neq 2$} & \alt{e}{para todo $k$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{La solución de $\begin{cases}x+y+z=6\\ 2x-y+z=3\\ x+2y-z=2\end{cases}$ es:}
+  {\alt{a}{$(3,2,1)$} & \alt{b}{$(1,2,3)$} & \alt{c}{$(2,1,3)$} & \alt{d}{$(1,3,2)$} & \alt{e}{$(2,2,2)$}}
+\opcion{UNI}{3}{El sistema $mx+y=1$, \ $x+my=1$ es compatible determinado si y solo si:}
+  {\alt{a}{$m=1$} & \alt{b}{$m\neq\pm 1$} & \alt{c}{$m=-1$} & \alt{d}{$m=0$} & \alt{e}{para todo $m$}}
+\opcion{UNI}{3}{La solución de $x+y=4$, \ $x^{2}+y^{2}=10$, con $x>y$, es:}
+  {\alt{a}{$(1,3)$} & \alt{b}{$(3,1)$} & \alt{c}{$(2,2)$} & \alt{d}{$(4,0)$} & \alt{e}{$(0,4)$}}
+
+\begin{reto}
+Resuelve el sistema no lineal $\begin{cases}x^{2}-y=1\\ x^{2}+y^{2}=13\end{cases}$ en $\mathbb{R}$.
+{\color{zCrema}\itshape Pista: de la primera, $x^{2}=y+1$.}
+\end{reto}
+
+\claves{\cl{1}{$(7,3)$}\cl{2}{$(3,1)$}\cl{3}{$-14$}\cl{4}{CI}\cl{5}{Incompatible}%
+\cl{6}{$16$ y $9$}\cl{7}{E}\cl{8}{C}\cl{9}{A}\cl{10}{B}\cl{11}{B}\cl{12}{B}\cl{13}{$\{(2,3),(-2,3)\}$}}
+\end{document}

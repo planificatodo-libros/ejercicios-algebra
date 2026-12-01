@@ -1,0 +1,119 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{02}{Teoría de conjuntos}{Parte I · Lógica y conjuntos}
+  {Determinar conjuntos, operar con ellos y contar elementos con el principio de inclusión y exclusión.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Determinación}
+\begin{puntos}
+\item \textbf{Por extensión:} se nombran los elementos, $A=\{3,4,5\}$.
+\item \textbf{Por comprensión:} se da la propiedad, $A=\{x\in\mathbb{N}:\ 2<x<6\}$.
+\end{puntos}
+En este libro $\mathbb{N}=\{0,1,2,3,\ldots\}$.
+\end{concepto}
+
+\begin{concepto}{Operaciones}
+\begin{tabla}{>{\centering\arraybackslash}p{1.35cm}>{\raggedright\arraybackslash}X}
+$A\cup B$ & elementos de $A$ \emph{o} de $B$\\
+$A\cap B$ & elementos de $A$ \emph{y} de $B$\\
+$A-B$ & de $A$ que no están en $B$\\
+$A\,\triangle\,B$ & $(A-B)\cup(B-A)$\\
+$A^{c}$ & de $U$ que no están en $A$\\
+\end{tabla}
+\centering
+\begin{tikzpicture}[scale=0.62]
+  \draw[zTexto!50,line width=0.4pt] (-2.1,-1.25) rectangle (2.1,1.25);
+  \begin{scope}\clip (-0.5,0) circle (1); \fill[zAzul!35] (0.5,0) circle (1);\end{scope}
+  \draw[zAzul,line width=0.7pt] (-0.5,0) circle (1) (0.5,0) circle (1);
+  \node[font=\scriptsize] at (-1.05,0) {$A-B$}; \node[font=\scriptsize] at (1.05,0) {$B-A$};
+  \node[font=\scriptsize] at (0,0) {$\cap$}; \node[font=\scriptsize,anchor=north east] at (2.1,1.25) {$U$};
+\end{tikzpicture}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Cardinal}
+\formula{n(A\cup B)=n(A)+n(B)-n(A\cap B)}
+\formula{n(A\cup B\cup C)=\textstyle\sum n(A)-\sum n(A\cap B)+n(A\cap B\cap C)}
+\formula{n(A\times B)=n(A)\cdot n(B)}
+\end{concepto}
+
+\begin{concepto}{Conjunto potencia}
+Si $n(A)=k$:
+\formula{n\bigl(\mathcal{P}(A)\bigr)=2^{k}}
+Subconjuntos propios: $2^{k}-1$.\quad Leyes de De Morgan:
+\formula{(A\cup B)^{c}=A^{c}\cap B^{c}\qquad (A\cap B)^{c}=A^{c}\cup B^{c}}
+\end{concepto}
+
+\begin{cuidado}
+En $n(A)+n(B)$ los elementos de $A\cap B$ se cuentan dos veces; por eso se restan una vez.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · conteo]{De $50$ alumnos, $30$ juegan fútbol, $22$ juegan vóley y $8$ no juegan ninguno. ¿Cuántos juegan ambos deportes?}
+\estrategia{inclusión y exclusión.}
+\paso{1}Juegan al menos uno: $50-8=42$.
+\paso{2}$42=30+22-n(F\cap V)$.
+\paso{3}$n(F\cap V)=52-42=10$.
+\rpta{$10$ alumnos}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · operaciones]{Si $A=\{x\in\mathbb{Z}:\ -2<x\leq 3\}$ y $B=\{x\in\mathbb{N}:\ x^{2}<10\}$, halla $A-B$ y $n\bigl(\mathcal{P}(A\triangle B)\bigr)$.}
+\paso{1}Por extensión: $A=\{-1,0,1,2,3\}$ y $B=\{0,1,2,3\}$.
+\paso{2}$A-B=\{-1\}$ y $B-A=\varnothing$.
+\paso{3}$A\triangle B=\{-1\}$, con $1$ elemento: $2^{1}=2$.
+\rpta{$\{-1\}$;\ \ $2$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Antes de operar, escribe cada conjunto por extensión. En problemas de conteo, dibuja el
+diagrama de Venn y llénalo desde la intersección hacia afuera.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{Determina por extensión $A=\{x\in\mathbb{N}:\ 2<x\leq 7\}$.}
+\abierta{Si $A=\{1,2,3,4\}$ y $B=\{3,4,5\}$, halla $A\cup B$ y $A\cap B$.}
+\abierta{Con los conjuntos del ejercicio 2, halla $A-B$ y $A\triangle B$.}
+\abierta{¿Cuántos subconjuntos tiene un conjunto de $5$ elementos?}
+\abierta{Si $n(A)=12$, $n(B)=9$ y $n(A\cap B)=4$, halla $n(A\cup B)$.}
+\abierta{Si $A=\{a,b\}$ y $B=\{1,2,3\}$, ¿cuántos elementos tiene $A\times B$?}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNMSM}{2}{Si $A=\{x\in\mathbb{N} : x<6\}$ y $B=\{x\in\mathbb{Z} : -2\le x\le 3\}$, halla $n(A\cap B)$.}
+  {\alt{a}{$3$} & \alt{b}{$4$} & \alt{c}{$6$} & \alt{d}{$8$} & \alt{e}{$5$}}
+\opcion{UNI}{2}{De $80$ encuestados, $50$ prefieren el producto $A$, $35$ el producto $B$ y $20$ ambos. ¿Cuántos no prefieren ninguno?}
+  {\alt{a}{$10$} & \alt{b}{$12$} & \alt{c}{$18$} & \alt{d}{$15$} & \alt{e}{$20$}}
+\opcion{UNI}{2}{Si $n(\mathcal{P}(A))=512$ y $n(\mathcal{P}(B))=16$, halla $n(A)+n(B)$.}
+  {\alt{a}{$11$} & \alt{b}{$12$} & \alt{c}{$13$} & \alt{d}{$14$} & \alt{e}{$15$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{En $U=\{1,2,\ldots,20\}$ sean $A$ los múltiplos de $2$ y $B$ los múltiplos de $3$. Halla $n\bigl((A\cup B)^{c}\bigr)$.}
+  {\alt{a}{$3$} & \alt{b}{$4$} & \alt{c}{$7$} & \alt{d}{$13$} & \alt{e}{$10$}}
+\opcion{UNI}{3}{Si $n(A)=n(B)=n(C)=20$, cada intersección de dos conjuntos tiene $8$ elementos y $n(A\cap B\cap C)=3$, halla $n(A\cup B\cup C)$.}
+  {\alt{a}{$36$} & \alt{b}{$39$} & \alt{c}{$42$} & \alt{d}{$45$} & \alt{e}{$48$}}
+\opcion{UNI}{3}{Si $n(A)=7$ y $a,b\in A$ son distintos, ¿cuántos subconjuntos de $A$ contienen a la vez a $a$ y a $b$?}
+  {\alt{a}{$8$} & \alt{b}{$16$} & \alt{c}{$64$} & \alt{d}{$32$} & \alt{e}{$128$}}
+
+\begin{reto}
+De $100$ personas, $45$ leen el diario $A$, $40$ el $B$ y $30$ el $C$; $15$ leen $A$ y $B$, $12$ leen $B$ y $C$,
+$10$ leen $A$ y $C$, y $5$ leen los tres. ¿Cuántas no leen ninguno?
+\end{reto}
+
+\claves{\cl{1}{$\{3,4,5,6,7\}$}\cl{2}{$\{1,2,3,4,5\}$; $\{3,4\}$}\cl{3}{$\{1,2\}$; $\{1,2,5\}$}\cl{4}{$32$}%
+\cl{5}{$17$}\cl{6}{$6$}\cl{7}{B}\cl{8}{D}\cl{9}{C}\cl{10}{C}\cl{11}{B}\cl{12}{D}\cl{13}{$17$}}
+\end{document}

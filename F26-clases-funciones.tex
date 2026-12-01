@@ -1,0 +1,114 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{26}{Clases de funciones}{Parte V · Funciones}
+  {Reconocer las funciones elementales por su regla y su gráfica, con su dominio y su rango.}
+
+\newcommand{\mini}[3]{% título, plot, dominio de muestreo
+  \begin{tikzpicture}[scale=0.36,font=\tiny]
+    \draw[zTexto!50,-{Stealth[length=2pt]}] (-2.4,0) -- (2.6,0); \draw[zTexto!50,-{Stealth[length=2pt]}] (0,-1.9) -- (0,2.6);
+    #2
+    \node[anchor=north,font=\scriptsize,text=zAzulOsc] at (0.1,-2.0) {#1};
+  \end{tikzpicture}}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Catálogo}
+\begin{tabla}{>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{1.45cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Clase} & \textbf{Regla} & \textbf{Dom / Ran}\\\midrule
+Constante & $c$ & $\mathbb{R}$ / $\{c\}$\\
+Lineal & $mx$ & $\mathbb{R}$ / $\mathbb{R}$ \ ($m\neq0$)\\
+Afín & $mx+b$ & $\mathbb{R}$ / $\mathbb{R}$ \ ($m\neq0$)\\
+Valor abs. & $|x|$ & $\mathbb{R}$ / $\ca{0}{+\infty}$\\
+Raíz cuad. & $\sqrt{x}$ & $\ca{0}{+\infty}$ / $\ca{0}{+\infty}$\\
+Raíz cúbica & $\sqrt[3]{x}$ & $\mathbb{R}$ / $\mathbb{R}$\\
+Recíproca & $\tfrac{1}{x}$ & $\mathbb{R}-\{0\}$ / $\mathbb{R}-\{0\}$\\
+Signo & $\sgn x$ & $\mathbb{R}$ / $\{-1,0,1\}$\\
+\bottomrule
+\end{tabla}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Gráficas que debes reconocer}
+\centering
+\mini{$x^{2}$}{\draw[zAzul,line width=0.8pt,domain=-1.55:1.55,samples=30] plot (\x,{\x*\x});}{}\hfill
+\mini{$|x|$}{\draw[zAzul,line width=0.8pt] (-2.2,2.2) -- (0,0) -- (2.2,2.2);}{}\hfill
+\mini{$\sqrt{x}$}{\draw[zAzul,line width=0.8pt,domain=0:2.4,samples=40] plot (\x,{1.5*sqrt(\x)});}{}\hfill
+\mini{$\tfrac1x$}{\draw[zAzul,line width=0.8pt,domain=0.45:2.4,samples=30] plot (\x,{1/\x}); \draw[zAzul,line width=0.8pt,domain=-2.4:-0.45,samples=30] plot (\x,{1/\x});}{}
+\end{concepto}
+
+\begin{concepto}{Trigonométricas}
+$\sen x$ y $\cos x$: dominio $\mathbb{R}$, rango $\ce{-1}{1}$, periodo $2\pi$.\par
+$\tg x$: excluye $\tfrac{\pi}{2}+k\pi$, rango $\mathbb{R}$, periodo $\pi$.
+\end{concepto}
+
+\begin{cuidado}
+«Lineal» es $f(x)=mx$ (pasa por el origen). Si además hay $+b$ con $b\neq0$, la función es \emph{afín}.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · cuadrática]{Halla el rango de $f(x)=-x^{2}+6x-5$.}
+\paso{1}$a=-1<0$: la parábola abre hacia abajo y tiene máximo.
+\paso{2}$h=-\tfrac{6}{2(-1)}=3$, \ $k=f(3)=-9+18-5=4$.
+\paso{3}El mayor valor es $4$.
+\rpta{$\Ran f=\ac{-\infty}{4}$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · irracional]{Halla el dominio y el rango de $f(x)=\sqrt{9-x^{2}}$.}
+\paso{1}Dominio: $9-x^{2}\geq0\Rightarrow -3\leq x\leq3$.
+\paso{2}$9-x^{2}$ va de $0$ (en $x=\pm3$) a $9$ (en $x=0$).
+\paso{3}Su raíz va de $0$ a $3$: es una semicircunferencia.
+\rpta{$\ce{-3}{3}$;\ \ $\ce{0}{3}$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Reconocer la clase de una función es saber de inmediato su dominio, su rango y la forma de
+su gráfica. Las demás se obtienen de estas con desplazamientos y reflexiones.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{¿De qué clase es $f(x)=5$?}
+\abierta{Indica la pendiente y la ordenada en el origen de $f(x)=-2x+3$.}
+\abierta{Halla el dominio de $f(x)=\sqrt{x+4}$.}
+\abierta{Halla el dominio de $f(x)=\sqrt[3]{x-1}$.}
+\abierta{Halla el rango de $f(x)=|x|-2$.}
+\abierta{¿Cuál es el periodo de $f(x)=\sen x$?}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNMSM}{2}{De las siguientes funciones, ¿cuál es afín y no lineal?}
+  {\alt{a}{$f(x)=3x$} & \alt{b}{$f(x)=5$} & \alt{c}{$f(x)=2x-7$} & \alt{d}{$f(x)=x^{2}$} & \alt{e}{$f(x)=\sqrt{x}$}}
+\opcion{UNI}{2}{El dominio de $f(x)=\dfrac{x+1}{x^{2}-4}$ es:}
+  {\alt{a}{$\mathbb{R}$} & \alt{b}{$\mathbb{R}-\{2\}$} & \alt{c}{$\mathbb{R}-\{-2\}$} & \alt{d}{$\mathbb{R}-\{-2,2\}$} & \alt{e}{$\mathbb{R}-\{-1\}$}}
+\opcion{UNAC}{2}{El dominio de $f(x)=\sqrt[3]{x-5}$ es:}
+  {\alt{a}{$\ca{5}{+\infty}$} & \alt{b}{$\mathbb{R}$} & \alt{c}{$\mathbb{R}-\{5\}$} & \alt{d}{$\ac{-\infty}{5}$} & \alt{e}{$\ab{5}{+\infty}$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{El rango de $f(x)=-x^{2}+4x-1$ es:}
+  {\alt{a}{$\ca{3}{+\infty}$} & \alt{b}{$\ac{-\infty}{3}$} & \alt{c}{$\ac{-\infty}{-3}$} & \alt{d}{$\mathbb{R}$} & \alt{e}{$\ca{-3}{+\infty}$}}
+\opcion{UNI}{3}{El dominio de $f(x)=\sqrt{4-x^{2}}$ es:}
+  {\alt{a}{$\mathbb{R}$} & \alt{b}{$\ce{-2}{2}$} & \alt{c}{$\ab{-2}{2}$} & \alt{d}{$\ca{2}{+\infty}$} & \alt{e}{$\ac{-\infty}{-2}$}}
+\opcion{UNMSM}{3}{El dominio de $f(x)=\tg x$ excluye los valores:}
+  {\alt{a}{$k\pi$} & \alt{b}{$\tfrac{\pi}{2}+k\pi$} & \alt{c}{$2k\pi$} & \alt{d}{$\tfrac{\pi}{4}+k\pi$} & \alt{e}{ninguno}}
+
+\begin{reto}
+Una función afín cumple $f(1)=5$ y $f(3)=11$. Halla su regla y calcula $f(10)$.
+\end{reto}
+
+\claves{\cl{1}{Constante}\cl{2}{$m=-2$; $b=3$}\cl{3}{$\ca{-4}{+\infty}$}\cl{4}{$\mathbb{R}$}\cl{5}{$\ca{-2}{+\infty}$}%
+\cl{6}{$2\pi$}\cl{7}{C}\cl{8}{D}\cl{9}{B}\cl{10}{B}\cl{11}{B}\cl{12}{B}\cl{13}{$f(x)=3x+2$; $32$}}
+\end{document}

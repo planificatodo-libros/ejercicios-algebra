@@ -1,0 +1,114 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{15}{Binomio de Newton y potencia de un polinomio}{Parte III · Expresiones algebraicas}
+  {Calcular números combinatorios y hallar términos específicos del desarrollo de $(a+b)^{n}$.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Factorial y combinatorio}
+\formula{n!=1\cdot2\cdot3\cdots n,\qquad 0!=1}
+\formula{\binom{n}{k}=\frac{n!}{k!\,(n-k)!}}
+\begin{puntos}
+\item $\binom{n}{k}=\binom{n}{n-k}$ \quad (complementarios).
+\item $\binom{n}{0}+\binom{n}{1}+\cdots+\binom{n}{n}=2^{n}$.
+\end{puntos}
+\end{concepto}
+
+\begin{concepto}{Triángulo de Pascal}
+\centering\small
+\begin{tikzpicture}[x=0.42cm,y=0.42cm,font=\scriptsize]
+  \foreach \n in {0,...,5}{
+    \foreach \k in {0,...,\n}{
+      \pgfmathtruncatemacro{\c}{factorial(\n)/(factorial(\k)*factorial(\n-\k))}
+      \ifnum\n=4 \def\col{zRojo}\else\def\col{zAzulOsc}\fi
+      \node[text=\col] at ({2*\k-\n},{-\n}) {\c};}}
+  \node[anchor=west,text=zRojo,font=\scriptsize] at (5.6,-4) {$(a+b)^{4}$};
+\end{tikzpicture}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Teorema del binomio}
+\formula{(a+b)^{n}=\sum_{k=0}^{n}\binom{n}{k}a^{\,n-k}b^{\,k}}
+\begin{puntos}
+\item Tiene $n+1$ términos.
+\item \textbf{Término general:} \ $T_{k+1}=\binom{n}{k}a^{\,n-k}b^{\,k}$.
+\item Si $n$ es par, el término central es $T_{\frac n2+1}$.
+\item Suma de coeficientes: reemplaza las variables por $1$.
+\end{puntos}
+\end{concepto}
+
+\begin{cuidado}
+El término de lugar $k+1$ usa $\binom{n}{k}$: el \emph{cuarto} término lleva $k=3$, no $k=4$.
+\end{cuidado}
+
+\begin{concepto}{Término independiente}
+Escribe el exponente de $x$ en $T_{k+1}$ en función de $k$ e iguálalo a $0$.
+\end{concepto}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · término de lugar fijo]{Halla el tercer término de $(x+2)^{5}$.}
+\paso{1}Tercer término: $k=2$.
+\paso{2}$T_{3}=\binom{5}{2}x^{3}\,2^{2}$.
+\paso{3}$\binom52=10$, luego $T_{3}=10\cdot4\,x^{3}$.
+\rpta{$40x^{3}$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · término independiente]{Halla el término independiente de $\left(x^{2}+\tfrac1x\right)^{6}$.}
+\paso{1}$T_{k+1}=\binom6k(x^{2})^{6-k}(x^{-1})^{k}=\binom6k x^{12-3k}$.
+\paso{2}$12-3k=0\Rightarrow k=4$.
+\paso{3}$T_{5}=\binom64=15$.
+\rpta{$15$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Todo problema de binomio se resuelve con el término general $T_{k+1}$: escribe el exponente de
+$x$ en función de $k$ y plantea la condición que te piden.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{Calcula $5!$.}
+\abierta{Calcula $\dbinom{7}{3}$.}
+\abierta{Calcula $\dbinom{10}{8}$ usando complementarios.}
+\abierta{Desarrolla $(x+1)^{4}$.}
+\abierta{¿Cuántos términos tiene el desarrollo de $(a+b)^{12}$?}
+\abierta{Halla la suma de coeficientes de $(x+2)^{5}$.}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNI}{2}{El valor de $\binom{8}{6}$ es:}
+  {\alt{a}{$20$} & \alt{b}{$28$} & \alt{c}{$35$} & \alt{d}{$56$} & \alt{e}{$70$}}
+\opcion{UNI}{2}{El cuarto término del desarrollo de $(2x+3)^{6}$ es:}
+  {\alt{a}{$2160x^{3}$} & \alt{b}{$540x^{3}$} & \alt{c}{$4320x^{3}$} & \alt{d}{$4320x^{4}$} & \alt{e}{$1080x^{3}$}}
+\opcion{UNI}{2}{Si $\binom{n}{2}=45$, entonces $n$ vale:}
+  {\alt{a}{$10$} & \alt{b}{$9$} & \alt{c}{$8$} & \alt{d}{$11$} & \alt{e}{$12$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{El término independiente de $\left(x^{2}+\tfrac{1}{x}\right)^{9}$ es:}
+  {\alt{a}{$84$} & \alt{b}{$56$} & \alt{c}{$36$} & \alt{d}{$126$} & \alt{e}{$252$}}
+\opcion{UNI}{3}{El término independiente de $\left(x-\tfrac{1}{x}\right)^{10}$ es:}
+  {\alt{a}{$252$} & \alt{b}{$120$} & \alt{c}{$210$} & \alt{d}{$-210$} & \alt{e}{$-252$}}
+\opcion{UNI}{3}{El coeficiente de $x^{5}$ en $(2x-1)^{8}$ es:}
+  {\alt{a}{$1792$} & \alt{b}{$-896$} & \alt{c}{$896$} & \alt{d}{$-1792$} & \alt{e}{$-448$}}
+
+\begin{reto}
+¿Cuántos términos tiene el desarrollo de $(x+y+z)^{4}$?
+{\color{zCrema}\itshape Pista: cuenta las ternas $(a,b,c)$ de naturales con $a+b+c=4$.}
+\end{reto}
+
+\claves{\cl{1}{$120$}\cl{2}{$35$}\cl{3}{$45$}\cl{4}{$x^{4}+4x^{3}+6x^{2}+4x+1$}\cl{5}{$13$}%
+\cl{6}{$243$}\cl{7}{B}\cl{8}{C}\cl{9}{A}\cl{10}{A}\cl{11}{E}\cl{12}{D}\cl{13}{$15$}}
+\end{document}

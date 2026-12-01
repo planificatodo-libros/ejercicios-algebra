@@ -1,0 +1,105 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{32}{Series de Taylor y de Fourier}{Parte V · Funciones}
+  {Usar las series de Maclaurin de $e^{x}$, $\sen x$ y $\cos x$ para aproximar valores, y aplicar la fórmula de Euler.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Serie de Taylor}
+Un «polinomio infinito» que reproduce a $f$ cerca de $a$:
+\formula{f(x)=\sum_{k=0}^{\infty}\frac{f^{(k)}(a)}{k!}(x-a)^{k}}
+Con $a=0$ se llama \textbf{serie de Maclaurin}. Cortarla en pocos términos da una buena aproximación para $x$ pequeño.
+\end{concepto}
+
+\begin{concepto}{Las tres series que debes saber}
+\formula{e^{x}=1+x+\frac{x^{2}}{2!}+\frac{x^{3}}{3!}+\cdots}
+\formula{\sen x=x-\frac{x^{3}}{3!}+\frac{x^{5}}{5!}-\cdots}
+\formula{\cos x=1-\frac{x^{2}}{2!}+\frac{x^{4}}{4!}-\cdots}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Fórmula de Euler}
+\formula{e^{ix}=\cos x+i\sen x}
+Con $x=\pi$: \ $e^{i\pi}+1=0$, que une $e$, $i$, $\pi$, $1$ y $0$.
+\end{concepto}
+
+\begin{concepto}{Serie de Fourier}
+Una función \emph{periódica} se escribe como suma de ondas:
+\formula{f(x)=\frac{a_{0}}{2}+\sum_{n\geq1}\bigl(a_{n}\cos nx+b_{n}\sen nx\bigr)}
+Los coeficientes se calculan con integrales.
+\begin{puntos}
+\item $f$ par $\Rightarrow$ solo cosenos.
+\item $f$ impar $\Rightarrow$ solo senos.
+\end{puntos}
+\end{concepto}
+
+\begin{cuidado}
+Taylor aproxima \emph{cerca de un punto} con potencias; Fourier aproxima funciones \emph{periódicas} en todo su dominio con senos y cosenos.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · aproximación]{Aproxima $e^{0.2}$ con los tres primeros términos de su serie.}
+\paso{1}$e^{x}\approx1+x+\tfrac{x^{2}}{2}$.
+\paso{2}$1+0.2+\tfrac{0.04}{2}=1+0.2+0.02$.
+\paso{3}El valor real es $1.22140\ldots$: error menor que $0.002$.
+\rpta{$e^{0.2}\approx1.22$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · Euler]{Escribe $e^{i\pi/3}$ en forma binómica.}
+\paso{1}$e^{i\pi/3}=\cos\tfrac{\pi}{3}+i\sen\tfrac{\pi}{3}$.
+\paso{2}$\cos\tfrac{\pi}{3}=\tfrac12$ \ y \ $\sen\tfrac{\pi}{3}=\tfrac{\sqrt3}{2}$.
+\paso{3}Su módulo es $1$: está sobre la circunferencia unitaria.
+\rpta{$\tfrac12+\tfrac{\sqrt3}{2}\,i$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{En $e^{x}$ todos los términos suman; en $\sen x$ y $\cos x$ los signos alternan y solo hay
+potencias impares (seno) o pares (coseno).}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{Escribe los cuatro primeros términos de la serie de $e^{x}$.}
+\abierta{¿Cuál es el coeficiente de $x^{5}$ en la serie de $\sen x$?}
+\abierta{Aproxima $e^{0.1}$ con tres términos.}
+\abierta{Aproxima $\cos(0.2)$ con dos términos.}
+\abierta{Escribe $e^{i\pi}$ en forma binómica.}
+\abierta{Si $f$ es periódica e impar, ¿qué términos tiene su serie de Fourier?}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{CÁLCULO}{2}{El coeficiente $c_{3}$ de la serie de Maclaurin de $f(x)=e^{x}$ es:}
+  {\alt{a}{$1$} & \alt{b}{$\tfrac{1}{3}$} & \alt{c}{$\tfrac{1}{6}$} & \alt{d}{$\tfrac{1}{2}$} & \alt{e}{$3$}}
+\opcion{CÁLCULO}{2}{Según la fórmula de Euler, $e^{i\pi/2}$ es igual a:}
+  {\alt{a}{$1$} & \alt{b}{$-1$} & \alt{c}{$i$} & \alt{d}{$-i$} & \alt{e}{$0$}}
+\opcion{CÁLCULO}{2}{En la serie de Maclaurin de $\cos x$, el término de grado $4$ es:}
+  {\alt{a}{$\tfrac{x^{4}}{4!}$} & \alt{b}{$-\tfrac{x^{4}}{4!}$} & \alt{c}{$\tfrac{x^{4}}{3!}$} & \alt{d}{$-\tfrac{x^{3}}{3!}$} & \alt{e}{$\tfrac{x^{4}}{2!}$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion[3]{CÁLCULO}{3}{¿Qué términos se anulan en la serie de Maclaurin de $\sen x$?}
+  {\alt{a}{los de grado impar} & \alt{b}{los de grado par} & \alt{c}{ninguno}\\[2pt] \alt{d}{todos salvo el primero} & \alt{e}{los de grado múltiplo de 3} &}
+\opcion[3]{CÁLCULO}{3}{En la serie de Fourier, el coeficiente $a_{0}$ se calcula mediante:}
+  {\alt{a}{una derivada} & \alt{b}{una integral} & \alt{c}{un límite}\\[2pt] \alt{d}{una factorización} & \alt{e}{un producto notable} &}
+\opcion{CÁLCULO}{3}{Usando la fórmula de Euler, calcula $e^{i\pi/2}\cdot e^{i\pi}$.}
+  {\alt{a}{$i$} & \alt{b}{$-i$} & \alt{c}{$1$} & \alt{d}{$-1$} & \alt{e}{$0$}}
+
+\begin{reto}
+Con $x=1$ en la serie de $e^{x}$, aproxima el número $e$ usando cinco términos. Da el resultado como fracción y como decimal.
+\end{reto}
+
+\claves{\cl{1}{$1+x+\tfrac{x^{2}}{2}+\tfrac{x^{3}}{6}$}\cl{2}{$\tfrac{1}{120}$}\cl{3}{$1.105$}\cl{4}{$0.98$}\cl{5}{$-1$}%
+\cl{6}{Solo senos}\cl{7}{C}\cl{8}{C}\cl{9}{A}\cl{10}{B}\cl{11}{B}\cl{12}{B}\cl{13}{$\tfrac{65}{24}\approx2.708$}}
+\end{document}

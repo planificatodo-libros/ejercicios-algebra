@@ -1,0 +1,111 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{05}{Números enteros}{Parte II · Conjuntos numéricos}
+  {Operar con enteros respetando la ley de signos, aplicar el algoritmo de la división y calcular el mcd con Euclides.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{El conjunto $\mathbb{Z}$}
+\formula{\mathbb{Z}=\{\ldots,-3,-2,-1,0,1,2,3,\ldots\}}
+Todo entero $a$ tiene \textbf{opuesto} $-a$, con $a+(-a)=0$. Por eso en $\mathbb{Z}$ la resta siempre es posible.\par\vspace{3pt}
+\centering
+\begin{tikzpicture}[x=0.52cm,font=\scriptsize]
+  \draw[{Stealth[length=4pt]}-{Stealth[length=4pt]},zTexto!70] (-6.6,0) -- (6.6,0);
+  \foreach \t in {-6,...,6} \draw[zTexto!60] (\t,0.08) -- (\t,-0.08) node[below=1pt] {$\t$};
+  \draw[zRojo,line width=1.2pt,-{Stealth[length=4pt]}] (0,0.25) -- (-4,0.25) node[above,midway] {$-4$};
+  \draw[zAzul,line width=1.2pt,-{Stealth[length=4pt]}] (0,0.25) -- (4,0.25) node[above,midway] {$+4$};
+\end{tikzpicture}
+\end{concepto}
+
+\begin{concepto}{Ley de signos}
+\begin{tabla}{>{\centering\arraybackslash}X>{\centering\arraybackslash}X}
+$(+)(+)=+$ & $(+)(-)=-$\\
+$(-)(-)=+$ & $(-)(+)=-$\\
+\end{tabla}
+Potencias: $(-2)^{4}=16$ pero $-2^{4}=-16$; base negativa con exponente impar da negativo.
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Algoritmo de la división}
+Para $a\in\mathbb{Z}$ y $d>0$ existen únicos $q$ y $r$ con
+\formula{a=d\,q+r,\qquad 0\leq r<d}
+Ejemplo: $-23=5\cdot(-5)+2$; el residuo es $2$, \emph{no} $-3$.
+\end{concepto}
+
+\begin{concepto}{mcd: Euclides y Bézout}
+$\mcd(a,b)=\mcd(b,r)$, donde $r$ es el residuo de $a\div b$.\par\vspace{2pt}
+\formula{ax+by=c\ \text{ tiene solución entera}\iff \mcd(a,b)\mid c}
+\end{concepto}
+
+\begin{cuidado}
+El residuo de una división entera nunca es negativo. Si te sale $r<0$, resta $1$ al cociente y suma $d$ al residuo.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · operaciones]{Calcula $E=-3^{2}+(-3)^{2}-(-2)^{3}\cdot|{-4}|$.}
+\estrategia{primero potencias y valor absoluto, luego signos.}
+\paso{1}$-3^{2}=-9$ \ y \ $(-3)^{2}=9$.
+\paso{2}$(-2)^{3}=-8$ \ y \ $|{-4}|=4$.
+\paso{3}$E=-9+9-(-8)(4)=0+32$.
+\rpta{$32$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · división entera]{Halla el cociente y el residuo de dividir $-47$ entre $6$.}
+\paso{1}Buscamos $-47=6q+r$ con $0\leq r<6$.
+\paso{2}$6\cdot(-7)=-42$ deja $r=-5<0$: no sirve.
+\paso{3}$6\cdot(-8)=-48$ deja $r=-47+48=1$. \checkmark
+\rpta{$q=-8$,\ \ $r=1$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{En $\mathbb{Z}$ el signo es parte del número. Usa paréntesis al sustituir valores negativos y
+distingue siempre $-a^{n}$ de $(-a)^{n}$.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{Calcula $-5+(-8)-(-12)$.}
+\abierta{Calcula $(-3)\cdot(+4)\cdot(-2)$.}
+\abierta{Calcula $-2^{4}$ y $(-2)^{4}$.}
+\abierta{Halla el cociente y el residuo de dividir $-29$ entre $4$.}
+\abierta{Ordena de menor a mayor: $-7,\ |{-3}|,\ -(-5),\ -2$.}
+\abierta{Halla $\mcd(84,36)$ con el algoritmo de Euclides.}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNMSM}{2}{Calcula $E=-2^4+(-2)^4-|{-3}|\cdot(-1)^{5}$.}
+  {\alt{a}{$-29$} & \alt{b}{$35$} & \alt{c}{$-3$} & \alt{d}{$29$} & \alt{e}{$3$}}
+\opcion{UNALM}{2}{En la madrugada la temperatura en Puno fue de $-7\,^{\circ}$C; al mediodía subió $15\,^{\circ}$C y en la tarde bajó $4\,^{\circ}$C. ¿Cuál fue la temperatura de la tarde?}
+  {\alt{a}{$-26$} & \alt{b}{$4$} & \alt{c}{$18$} & \alt{d}{$12$} & \alt{e}{$-4$}}
+\opcion{UNAC}{2}{Un buzo está a $-18$ m, asciende $7$ m, desciende $12$ m y asciende $4$ m. ¿A qué profundidad termina?}
+  {\alt{a}{$19$} & \alt{b}{$-41$} & \alt{c}{$-19$} & \alt{d}{$-27$} & \alt{e}{$-11$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNMSM}{3}{Si $x\in\mathbb{Z}$ y $3<|2x+1|<9$, ¿cuántos valores puede tomar $x$?}
+  {\alt{a}{$2$} & \alt{b}{$6$} & \alt{c}{$8$} & \alt{d}{$3$} & \alt{e}{$4$}}
+\opcion{UNMSM}{3}{¿Para cuál valor de $c$ tiene soluciones enteras la ecuación $12x+18y=c$?}
+  {\alt{a}{$20$} & \alt{b}{$30$} & \alt{c}{$15$} & \alt{d}{$8$} & \alt{e}{$9$}}
+\opcion{UNMSM}{3}{Si $35x+12y=1$ con $x,y\in\mathbb{Z}$ y $0<x<12$, halla $x+y$.}
+  {\alt{a}{$-21$} & \alt{b}{$2$} & \alt{c}{$21$} & \alt{d}{$-9$} & \alt{e}{$47$}}
+
+\begin{reto}
+Un vivero vende bandejas de $7$ y de $11$ plantones. Un cliente compró exactamente $100$ plantones y al menos
+una bandeja de cada tipo. ¿Cuántas bandejas compró en total?
+\end{reto}
+
+\claves{\cl{1}{$-1$}\cl{2}{$24$}\cl{3}{$-16$; $16$}\cl{4}{$q=-8$, $r=3$}\cl{5}{$-7<-2<|{-3}|<-(-5)$}%
+\cl{6}{$12$}\cl{7}{E}\cl{8}{B}\cl{9}{C}\cl{10}{E}\cl{11}{B}\cl{12}{A}\cl{13}{$12$}}
+\end{document}

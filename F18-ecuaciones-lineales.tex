@@ -1,0 +1,109 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{18}{Ecuaciones de primer grado}{Parte IV · Ecuaciones e inecuaciones}
+  {Resolver ecuaciones lineales con paréntesis y denominadores, y analizar ecuaciones con parámetros.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Procedimiento}
+\begin{puntos}
+\item \textbf{1.} Elimina los denominadores multiplicando por su mcm.
+\item \textbf{2.} Suprime los paréntesis.
+\item \textbf{3.} Transpón: términos con $x$ a un lado, números al otro.
+\item \textbf{4.} Reduce y despeja $x$.
+\item \textbf{5.} Comprueba en la ecuación original.
+\end{puntos}
+\end{concepto}
+
+\begin{concepto}{Del enunciado a la ecuación}
+\begin{tabla}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}}
+el doble de un número, aumentado en 5 & $2x+5$\\
+tres enteros consecutivos & $x,\ x+1,\ x+2$\\
+la tercera parte de un número & $\tfrac{x}{3}$\\
+\end{tabla}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Análisis de $ax=b$}
+\begin{tabla}{>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Condición} & \textbf{Tipo y solución}\\\midrule
+$a\neq0$ & compatible determinada: $x=\tfrac{b}{a}$\\
+$a=0,\ b=0$ & compatible indeterminada: $\mathrm{CS}=\mathbb{R}$\\
+$a=0,\ b\neq0$ & incompatible: $\mathrm{CS}=\varnothing$\\
+\bottomrule
+\end{tabla}
+\end{concepto}
+
+\begin{cuidado}
+Al multiplicar por el mcm, \emph{todos} los términos se multiplican, también los que no tienen denominador.
+Y un signo menos delante de una fracción afecta a todo su numerador.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · con denominadores]{Resuelve $\dfrac{x+1}{2}-\dfrac{x-2}{3}=2$.}
+\paso{1}mcm$(2,3)=6$: \ $3(x+1)-2(x-2)=12$.
+\paso{2}$3x+3-2x+4=12$.
+\paso{3}$x+7=12\ \Rightarrow\ x=5$.
+\paso{4}Comprobación: $3-1=2$. \checkmark
+\rpta{$x=5$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · con parámetro]{Analiza $(m-3)x=m^{2}-9$ según los valores de $m$.}
+\paso{1}Si $m\neq3$: \ $x=\dfrac{(m-3)(m+3)}{m-3}=m+3$.
+\paso{2}Si $m=3$: queda $0x=0$, que se cumple para todo $x$.
+\rpta{$m\neq3$: $x=m+3$;\ \ $m=3$: $\mathbb{R}$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Resolver es despejar; \emph{analizar} es mirar el coeficiente de $x$. Si ese coeficiente puede
+ser cero, separa en casos antes de dividir.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{$3x+7=22$}
+\abierta{$5(x-2)=3x+4$}
+\abierta{$\dfrac{x}{3}+\dfrac{x}{6}=9$}
+\abierta{$2x-(x+5)=3(x-3)$}
+\abierta{La suma de tres enteros consecutivos es $72$. ¿Cuál es el mayor?}
+\abierta{Clasifica la ecuación $4(x+1)=4x+4$.}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNMSM}{2}{Resuelve $7x-4=3x+20$.}
+  {\alt{a}{$4$} & \alt{b}{$6$} & \alt{c}{$-6$} & \alt{d}{$24$} & \alt{e}{$\tfrac{12}{5}$}}
+\opcion{UNMSM}{2}{Resuelve $3(x-2)=x+4$.}
+  {\alt{a}{$3$} & \alt{b}{$-5$} & \alt{c}{$10$} & \alt{d}{$1$} & \alt{e}{$5$}}
+\opcion{UNMSM}{2}{Resuelve $4(2x-1)=3(2x+2)$.}
+  {\alt{a}{$-5$} & \alt{b}{$\tfrac{3}{2}$} & \alt{c}{$10$} & \alt{d}{$1$} & \alt{e}{$5$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{Determina el valor de $k$ para que la ecuación $kx+6=3x+k$ sea incompatible.}
+  {\alt{a}{$6$} & \alt{b}{$-3$} & \alt{c}{$3$} & \alt{d}{$0$} & \alt{e}{$2$}}
+\opcion{UNI}{3}{Si la ecuación $(a^{2}-4)x=a-2$ tiene infinitas soluciones, halla $a$.}
+  {\alt{a}{$-2$} & \alt{b}{$4$} & \alt{c}{$0$} & \alt{d}{$1$} & \alt{e}{$2$}}
+\opcion{UNI}{3}{Si $x=2$ es solución de $3x+a=5x-2a$, halla $a$.}
+  {\alt{a}{$\tfrac{4}{3}$} & \alt{b}{$4$} & \alt{c}{$-\tfrac{4}{3}$} & \alt{d}{$\tfrac{3}{4}$} & \alt{e}{$2$}}
+
+\begin{reto}
+Un taller tiene un costo fijo de S/\,1\,500 y un costo de S/\,20 por unidad; cada unidad se vende a S/\,35.
+¿Cuántas unidades debe vender para no ganar ni perder (punto de equilibrio)?
+\end{reto}
+
+\claves{\cl{1}{$5$}\cl{2}{$7$}\cl{3}{$18$}\cl{4}{$2$}\cl{5}{$25$}%
+\cl{6}{Compatible indeterminada}\cl{7}{B}\cl{8}{E}\cl{9}{E}\cl{10}{C}\cl{11}{E}\cl{12}{A}\cl{13}{$100$}}
+\end{document}

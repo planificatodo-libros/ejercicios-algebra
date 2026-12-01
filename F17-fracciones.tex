@@ -1,0 +1,105 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{17}{Fracciones algebraicas, radicales dobles y racionalización}{Parte III · Expresiones algebraicas}
+  {Simplificar y operar fracciones algebraicas, transformar radicales dobles y racionalizar denominadores.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Fracciones algebraicas}
+\begin{puntos}
+\item \textbf{CVA} (valores admisibles): los que no anulan ningún denominador.
+\item \textbf{Simplificar:} factoriza numerador y denominador y cancela factores comunes.
+\item \textbf{Sumar o restar:} lleva a común denominador (el mcm de los denominadores factorizados).
+\end{puntos}
+\formula{\frac{x^{2}-4}{x+2}=\frac{(x-2)(x+2)}{x+2}=x-2,\quad x\neq-2}
+\end{concepto}
+
+\begin{concepto}{Radicales dobles}
+Si encuentras $x>y>0$ con $x+y=a$ y $xy=b$:
+\formula{\sqrt{a\pm2\sqrt{b}}=\sqrt{x}\pm\sqrt{y}}
+Ejemplo: $\sqrt{5+2\sqrt6}=\sqrt3+\sqrt2$ \ ($3+2=5$, $3\cdot2=6$).
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Racionalización}
+\textbf{Denominador monomio:}
+\formula{\frac{a}{\sqrt{b}}=\frac{a\sqrt{b}}{b}}
+\textbf{Denominador binomio:} multiplica por el \emph{conjugado}:
+\formula{\frac{a}{\sqrt{m}\pm\sqrt{n}}=\frac{a(\sqrt{m}\mp\sqrt{n})}{m-n}}
+\end{concepto}
+
+\begin{cuidado}
+Solo se cancelan \emph{factores}, nunca términos: en $\tfrac{x+3}{x}$ no se puede «tachar» la $x$.
+\end{cuidado}
+
+\begin{concepto}{Si el radical doble no trae el 2}
+Hazlo aparecer: $\sqrt{8+\sqrt{48}}=\sqrt{8+2\sqrt{12}}=\sqrt6+\sqrt2$.
+\end{concepto}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · simplificación]{Simplifica $\dfrac{x^{2}-9}{x^{2}+5x+6}$ e indica su CVA.}
+\paso{1}$x^{2}-9=(x-3)(x+3)$ \ y \ $x^{2}+5x+6=(x+2)(x+3)$.
+\paso{2}CVA: $x\neq-2$ \ y \ $x\neq-3$.
+\paso{3}Cancelamos el factor $(x+3)$.
+\rpta{$\dfrac{x-3}{x+2}$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · racionalización]{Racionaliza $\dfrac{4}{\sqrt5-1}$.}
+\paso{1}Conjugado del denominador: $\sqrt5+1$.
+\paso{2}$\dfrac{4(\sqrt5+1)}{(\sqrt5-1)(\sqrt5+1)}=\dfrac{4(\sqrt5+1)}{5-1}$.
+\paso{3}Simplificamos el $4$.
+\rpta{$\sqrt5+1$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Factoriza antes de simplificar y antes de sumar fracciones. Para racionalizar un binomio,
+el conjugado convierte el denominador en una diferencia de cuadrados.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{Halla el CVA de $\dfrac{x+2}{x-5}$.}
+\abierta{Simplifica $\dfrac{x^{2}-4}{x+2}$.}
+\abierta{Efectúa $\dfrac{1}{x}+\dfrac{2}{x^{2}}$.}
+\abierta{Racionaliza $\dfrac{6}{\sqrt3}$.}
+\abierta{Racionaliza $\dfrac{2}{\sqrt3+1}$.}
+\abierta{Transforma $\sqrt{5+2\sqrt6}$ en radicales simples.}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNI}{2}{El valor de $\sqrt{7+4\sqrt{3}}$ es:}
+  {\alt{a}{$2+\sqrt{3}$} & \alt{b}{$1+\sqrt{3}$} & \alt{c}{$3+\sqrt{3}$} & \alt{d}{$2+2\sqrt{3}$} & \alt{e}{$4+\sqrt{3}$}}
+\opcion{UNI}{2}{Al racionalizar $\dfrac{3}{\sqrt{5}-\sqrt{2}}$ se obtiene:}
+  {\alt{a}{$\sqrt{5}-\sqrt{2}$} & \alt{b}{$\sqrt{5}+\sqrt{2}$} & \alt{c}{$3(\sqrt{5}+\sqrt{2})$} & \alt{d}{$\tfrac{\sqrt{5}+\sqrt{2}}{3}$} & \alt{e}{$\sqrt{7}$}}
+\opcion{UNI}{2}{El CVA de $\dfrac{x+1}{x^{2}-4}$ es:}
+  {\alt{a}{$\mathbb{R}$} & \alt{b}{$\mathbb{R}-\{2\}$} & \alt{c}{$\mathbb{R}-\{-2,2\}$} & \alt{d}{$\mathbb{R}-\{-2\}$} & \alt{e}{$\mathbb{R}-\{-1,2\}$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{Al simplificar $\dfrac{x^{3}-8}{x^{2}-4}$ se obtiene:}
+  {\alt{a}{$x+2$} & \alt{b}{$\tfrac{x^{2}-2x+4}{x+2}$} & \alt{c}{$x-2$} & \alt{d}{$\tfrac{x^{2}+2x+4}{x+2}$} & \alt{e}{$\tfrac{x^{2}+4}{x+2}$}}
+\opcion{UNI}{3}{El valor de $\dfrac{1}{\sqrt{2}+1}+\dfrac{1}{\sqrt{3}+\sqrt{2}}+\dfrac{1}{2+\sqrt{3}}$ es:}
+  {\alt{a}{$1$} & \alt{b}{$\sqrt{2}$} & \alt{c}{$\sqrt{3}$} & \alt{d}{$2$} & \alt{e}{$3$}}
+\opcion[3]{UNI}{3}{Al efectuar $\dfrac{x}{x+2}-\dfrac{2}{x-3}$ se obtiene:}
+  {\alt{a}{$\tfrac{x^{2}-5x+4}{x^{2}-x-6}$} & \alt{b}{$\tfrac{x^{2}-5x-4}{x^{2}-x-6}$} & \alt{c}{$\tfrac{x^{2}-3x-4}{x^{2}-x-6}$}\\[3pt] \alt{d}{$\tfrac{x-2}{x^{2}-x-6}$} & \alt{e}{$\tfrac{x^{2}+5x-4}{x^{2}-x-6}$} &}
+
+\begin{reto}
+Calcula $\sqrt{7+4\sqrt{3}}-\sqrt{7-4\sqrt{3}}$.
+{\color{zCrema}\itshape Pista: $4\sqrt3=2\sqrt{12}$.}
+\end{reto}
+
+\claves{\cl{1}{$\mathbb{R}-\{5\}$}\cl{2}{$x-2$}\cl{3}{$\tfrac{x+2}{x^{2}}$}\cl{4}{$2\sqrt3$}\cl{5}{$\sqrt3-1$}%
+\cl{6}{$\sqrt3+\sqrt2$}\cl{7}{A}\cl{8}{B}\cl{9}{C}\cl{10}{D}\cl{11}{A}\cl{12}{B}\cl{13}{$2\sqrt3$}}
+\end{document}

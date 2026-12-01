@@ -1,0 +1,111 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{04}{Números naturales}{Parte II · Conjuntos numéricos}
+  {Descomponer en factores primos, contar divisores, calcular mcd y mcm, y sumar sucesiones de naturales.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{El conjunto $\mathbb{N}$}
+\formula{\mathbb{N}=\{0,1,2,3,\ldots\}}
+\begin{puntos}
+\item Es \textbf{cerrado} para la suma y el producto: $a+b$ y $ab$ siempre son naturales.
+\item \textbf{No} es cerrado para la resta ni la división: $3-5\notin\mathbb{N}$, $\tfrac{3}{2}\notin\mathbb{N}$.
+\end{puntos}
+\end{concepto}
+
+\begin{concepto}{Primos y compuestos}
+\begin{puntos}
+\item \textbf{Primo:} tiene exactamente dos divisores, $1$ y él mismo: $2,3,5,7,11,\ldots$
+\item \textbf{Compuesto:} tiene más de dos divisores. El $1$ no es primo ni compuesto.
+\item \textbf{Teorema fundamental:} todo $N>1$ se escribe de un solo modo como producto de primos.
+\end{puntos}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Cantidad de divisores}
+Si $N=p^{a}\cdot q^{b}\cdot r^{c}$ (descomposición canónica):
+\formula{\mathrm{CD}(N)=(a+1)(b+1)(c+1)}
+Divisores compuestos $=\mathrm{CD}-\mathrm{CD}_{\text{primos}}-1$.
+\end{concepto}
+
+\begin{concepto}{mcd y mcm}
+\begin{puntos}
+\item $\mcd$: primos \emph{comunes} con el \emph{menor} exponente.
+\item $\mcm$: \emph{todos} los primos con el \emph{mayor} exponente.
+\end{puntos}
+\formula{\mcd(a,b)\cdot\mcm(a,b)=a\cdot b}
+\end{concepto}
+
+\begin{concepto}{Sumas notables}
+\formula{1+2+\cdots+n=\tfrac{n(n+1)}{2}\qquad 1+3+\cdots+(2n-1)=n^{2}}
+\end{concepto}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · divisores]{¿Cuántos divisores compuestos tiene $360$?}
+\paso{1}$360=2^{3}\cdot 3^{2}\cdot 5$.
+\paso{2}$\mathrm{CD}=(3+1)(2+1)(1+1)=24$.
+\paso{3}Divisores primos: $2$, $3$ y $5$ (son $3$); además está el $1$.
+\paso{4}Compuestos: $24-3-1=20$.
+\rpta{$20$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · mcd y mcm]{Halla $\mcd(60,96)$ y $\mcm(60,96)$.}
+\paso{1}$60=2^{2}\cdot3\cdot5$ \ y \ $96=2^{5}\cdot3$.
+\paso{2}$\mcd=2^{2}\cdot3=12$ (comunes, menor exponente).
+\paso{3}$\mcm=2^{5}\cdot3\cdot5=480$ (todos, mayor exponente).
+\paso{4}Control: $12\cdot480=5760=60\cdot96$.
+\rpta{$12$ \ y \ $480$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Casi todo problema de divisibilidad empieza igual: escribe la descomposición canónica.
+De ella salen los divisores, el mcd, el mcm y la respuesta a «¿es primo?».}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{Descompón $180$ en factores primos.}
+\abierta{¿Cuántos divisores tiene $180$?}
+\abierta{Halla $\mcd(48,72)$ y $\mcm(48,72)$.}
+\abierta{Calcula $1+2+3+\cdots+50$.}
+\abierta{¿Es $221$ un número primo? Justifica.}
+\abierta{Calcula $1+3+5+\cdots+39$.}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNMSM}{2}{¿Cuántos números primos hay entre $20$ y $50$?}
+  {\alt{a}{$6$} & \alt{b}{$8$} & \alt{c}{$7$} & \alt{d}{$10$} & \alt{e}{$5$}}
+\opcion{UNI}{2}{Calcula $S=2+4+6+\cdots+80$.}
+  {\alt{a}{$1640$} & \alt{b}{$1600$} & \alt{c}{$3280$} & \alt{d}{$820$} & \alt{e}{$1680$}}
+\opcion{UNALM}{2}{Tres tractores pasan por el mismo surco cada $6$, $8$ y $10$ días. Si hoy coinciden, ¿dentro de cuántos días volverán a coincidir por primera vez?}
+  {\alt{a}{$480$} & \alt{b}{$120$} & \alt{c}{$2$} & \alt{d}{$24$} & \alt{e}{$60$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{¿Cuántos divisores compuestos tiene $72$?}
+  {\alt{a}{$12$} & \alt{b}{$10$} & \alt{c}{$11$} & \alt{d}{$9$} & \alt{e}{$6$}}
+\opcion{UNI}{3}{Calcula $1\cdot2+2\cdot3+3\cdot4+\cdots+20\cdot21$.}
+  {\alt{a}{$2870$} & \alt{b}{$3542$} & \alt{c}{$210$} & \alt{d}{$3080$} & \alt{e}{$1540$}}
+\opcion{UNI}{3}{Si $\mcd(a,b)=12$ y $\mcm(a,b)=360$, con $a<b$ y $a$ que no divide a $b$, halla el menor valor posible de $b-a$.}
+  {\alt{a}{$348$} & \alt{b}{$12$} & \alt{c}{$84$} & \alt{d}{$156$} & \alt{e}{$36$}}
+
+\begin{reto}
+Un año es bisiesto si es múltiplo de $4$, salvo los múltiplos de $100$ que no lo son de $400$.
+¿Cuántos años bisiestos hay desde $1901$ hasta $2100$, inclusive?
+\end{reto}
+
+\claves{\cl{1}{$2^{2}\cdot3^{2}\cdot5$}\cl{2}{$18$}\cl{3}{$24$; $144$}\cl{4}{$1275$}\cl{5}{No: $13\cdot17$}%
+\cl{6}{$400$}\cl{7}{C}\cl{8}{A}\cl{9}{B}\cl{10}{D}\cl{11}{D}\cl{12}{B}\cl{13}{$49$}}
+\end{document}

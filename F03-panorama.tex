@@ -1,0 +1,119 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{03}{Panorama de los conjuntos numéricos}{Parte II · Conjuntos numéricos}
+  {Reconocer el menor conjunto numérico al que pertenece un número y las relaciones entre $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{I}$, $\mathbb{R}$ y $\mathbb{C}$.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{La cadena de inclusiones}
+\centering
+\begin{tikzpicture}[font=\scriptsize,x=0.95cm,y=0.95cm]
+  \def\caja#1#2#3#4#5#6{\draw[#5,line width=0.7pt,rounded corners=2pt,fill=#6] (#1) rectangle (#2);
+     \node[anchor=north west,text=#5,font=\bfseries\small,inner sep=2pt] at ($(#1|-#2)+(0.02,-0.02)$) {$#3$};}
+  \caja{-3.4,-1.6}{3.4,2.2}{\mathbb{C}}{}{zNoche}{white}
+  \caja{-3.1,-1.4}{3.1,1.75}{\mathbb{R}}{}{zAzulOsc}{white}
+  \caja{-2.8,-1.15}{1.45,1.3}{\mathbb{Q}}{}{zAzul}{zAzulTinte}
+  \caja{-2.5,-0.9}{0.45,0.85}{\mathbb{Z}}{}{zAzul}{white}
+  \caja{-2.2,-0.65}{-0.75,0.4}{\mathbb{N}}{}{zAzul!70}{zAzulTinte}
+  \caja{1.65,-1.15}{2.85,1.3}{\mathbb{I}}{}{zRojo}{zCremaClara}
+  \node at (-1.45,-0.25) {$0,\ 7$};
+  \node at (-0.15,-0.25) {$-5$};
+  \node at (0.95,-0.25) {$0.\overline{3}$};
+  \node at (2.3,0.0) {$\sqrt2$}; \node at (2.3,-0.55) {$\pi$};
+  \node at (2.75,1.98) {$2i$};
+\end{tikzpicture}
+\formula{\mathbb{N}\subset\mathbb{Z}\subset\mathbb{Q}\subset\mathbb{R}\subset\mathbb{C}}
+\formula{\mathbb{R}=\mathbb{Q}\cup\mathbb{I}\qquad \mathbb{Q}\cap\mathbb{I}=\varnothing}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Por qué nace cada conjunto}
+\begin{tabla}{>{\centering\arraybackslash}p{0.7cm}>{\raggedright\arraybackslash}X}
+$\mathbb{N}$ & contar: $\{0,1,2,\ldots\}$\\
+$\mathbb{Z}$ & restar siempre: $3-5=-2$\\
+$\mathbb{Q}$ & dividir siempre: $\tfrac{a}{b}$, $b\neq0$\\
+$\mathbb{I}$ & medir la diagonal: $\sqrt2$\\
+$\mathbb{R}$ & completar la recta\\
+$\mathbb{C}$ & resolver $x^{2}=-1$\\
+\end{tabla}
+\end{concepto}
+
+\begin{concepto}{¿Racional o irracional?}
+\begin{puntos}
+\item Decimal \textbf{exacto} o \textbf{periódico} $\Rightarrow$ racional: $0.25=\tfrac14$, $0.\overline{3}=\tfrac13$.
+\item Decimal infinito \textbf{no periódico} $\Rightarrow$ irracional: $\pi$, $\sqrt{5}$.
+\item $\sqrt{n}$ con $n\in\mathbb{N}$ es racional solo si $n$ es cuadrado perfecto.
+\end{puntos}
+\end{concepto}
+
+\begin{cuidado}
+Antes de clasificar, \emph{simplifica}: $\tfrac{8}{2}=4\in\mathbb{N}$ y $\tfrac{\sqrt{50}}{\sqrt{2}}=5\in\mathbb{N}$, aunque no lo parezcan.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · clasificación]{Indica el menor conjunto al que pertenece cada número: $\tfrac63$,\ $-\sqrt{25}$,\ $0.1\overline{6}$,\ $\tfrac{\sqrt8}{\sqrt2}$,\ $\sqrt5$.}
+\paso{1}$\tfrac63=2\in\mathbb{N}$;\quad $-\sqrt{25}=-5\in\mathbb{Z}$.
+\paso{2}$0.1\overline{6}=\tfrac{16-1}{90}=\tfrac16\in\mathbb{Q}$.
+\paso{3}$\tfrac{\sqrt8}{\sqrt2}=\sqrt4=2\in\mathbb{N}$;\quad $\sqrt5\in\mathbb{I}$.
+\rpta{$\mathbb{N},\ \mathbb{Z},\ \mathbb{Q},\ \mathbb{N},\ \mathbb{I}$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · valor de verdad]{Indica el valor de verdad: I.\ $\mathbb{N}\subset\mathbb{Z}$ \quad II.\ $0.333\ldots\in\mathbb{I}$ \quad III.\ $\sqrt{-9}\in\mathbb{R}$.}
+\paso{1}I.\ Todo natural es entero: \textbf{V}.
+\paso{2}II.\ $0.\overline{3}=\tfrac13$ es racional: \textbf{F}.
+\paso{3}III.\ $\sqrt{-9}=3i$ no es real: \textbf{F}.
+\rpta{VFF}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Cada conjunto contiene al anterior, salvo $\mathbb{I}$, que vive \emph{fuera} de $\mathbb{Q}$.
+«El menor conjunto» es el más interno de la cadena que contiene al número ya simplificado.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Escribe el menor conjunto numérico al que pertenece cada número.}
+\begin{abiertas}[1.35cm]
+\abierta{$-\dfrac{12}{4}$}
+\abierta{$0.\overline{7}$ \ (escríbelo también como fracción)}
+\abierta{$\sqrt{1.44}$}
+\abierta{$\dfrac{\sqrt{18}}{\sqrt2}$}
+\abierta{Escribe dos números que estén en $\mathbb{Q}$ pero no en $\mathbb{Z}$.}
+\abierta{¿$\sqrt{-16}$ es un número real? ¿A qué conjunto pertenece?}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNMSM}{2}{¿Cuál es el menor conjunto numérico al que pertenece $-\sqrt{\tfrac{49}{4}}$?}
+  {\alt{a}{$\mathbb{Q}$} & \alt{b}{$\mathbb{Z}$} & \alt{c}{$\mathbb{I}$} & \alt{d}{$\mathbb{N}$} & \alt{e}{$\mathbb{C}$}}
+\opcion{UNI}{2}{De los números $\;0,\ -3,\ \tfrac{8}{2},\ \sqrt{9},\ 0.\overline{3},\ \pi,\ \sqrt{-4}\;$, ¿cuántos son enteros?}
+  {\alt{a}{$3$} & \alt{b}{$4$} & \alt{c}{$5$} & \alt{d}{$2$} & \alt{e}{$6$}}
+\opcion{UNAC}{2}{¿Qué número pertenece a $\mathbb{Z}\setminus\mathbb{N}$?}
+  {\alt{a}{$\tfrac{12}{3}$} & \alt{b}{$-\tfrac{3}{12}$} & \alt{c}{$0$} & \alt{d}{$\sqrt{16}$} & \alt{e}{$-\tfrac{12}{3}$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{Si $a=0.\overline{9}$, $b=\sqrt{0.\overline{4}}$ y $c=\tfrac{\sqrt{50}}{\sqrt{2}}$, ¿cuál es el menor conjunto que contiene a $a+b+c$?}
+  {\alt{a}{$\mathbb{N}$} & \alt{b}{$\mathbb{I}$} & \alt{c}{$\mathbb{Z}$} & \alt{d}{$\mathbb{Q}$} & \alt{e}{$\mathbb{R}$}}
+\opcion{UNI}{3}{Sea $M=\{x\in\mathbb{Z} : x^2<10\}$. ¿Cuántos elementos de $M$ pertenecen a $\mathbb{Z}\setminus\mathbb{N}$?}
+  {\alt{a}{$4$} & \alt{b}{$3$} & \alt{c}{$7$} & \alt{d}{$6$} & \alt{e}{$2$}}
+\opcion{UNALM}{3}{El área de una parcela cuadrada es $A$ m$^2$ y su lado mide $\sqrt{A}$ m. ¿Para qué valor de $A$ el lado es irracional?}
+  {\alt{a}{$81$} & \alt{b}{$6.25$} & \alt{c}{$\tfrac{9}{4}$} & \alt{d}{$72$} & \alt{e}{$144$}}
+
+\begin{reto}
+Sea $x=0.\overline{1}+0.\overline{2}+0.\overline{3}+\cdots+0.\overline{8}$. ¿Cuál es el menor conjunto numérico al que pertenece $x$?
+{\color{zCrema}\itshape Pista: $0.\overline{k}=\tfrac{k}{9}$.}
+\end{reto}
+
+\claves{\cl{1}{$\mathbb{Z}$}\cl{2}{$\mathbb{Q}$, $\tfrac79$}\cl{3}{$\mathbb{Q}$ ($1.2$)}\cl{4}{$\mathbb{N}$ ($3$)}%
+\cl{5}{p.\,ej. $\tfrac12$ y $-0.75$}\cl{6}{No; $\mathbb{C}$ ($4i$)}\cl{7}{A}\cl{8}{B}\cl{9}{E}\cl{10}{D}\cl{11}{B}\cl{12}{D}\cl{13}{$\mathbb{N}$ ($x=4$)}}
+\end{document}

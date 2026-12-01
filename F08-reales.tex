@@ -1,0 +1,118 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{08}{Números reales}{Parte II · Conjuntos numéricos}
+  {Usar intervalos, operar con ellos y aplicar las propiedades de las desigualdades en $\mathbb{R}$.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Intervalos}
+\begin{tabla}{>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Conjunto} & \textbf{Intervalo}\\\midrule
+$a<x<b$ & $\ab{a}{b}$ \ (abierto)\\
+$a\leq x\leq b$ & $\ce{a}{b}$ \ (cerrado)\\
+$a<x\leq b$ & $\ac{a}{b}$\\
+$x\geq a$ & $\ca{a}{+\infty}$\\
+\bottomrule
+\end{tabla}
+\centering
+\begin{tikzpicture}[x=0.55cm,font=\scriptsize]
+  \draw[-{Stealth[length=4pt]},zTexto!70] (-3.5,0) -- (6.5,0);
+  \foreach \t in {-3,...,6} \draw[zTexto!60] (\t,0.07) -- (\t,-0.07) node[below=1pt] {$\t$};
+  \draw[zAzul,line width=2pt] (-2,0) -- (5,0);
+  \fill[zAzul] (-2,0) circle (3pt); \draw[zAzul,fill=white,line width=0.8pt] (5,0) circle (3pt);
+  \node[above=3pt,text=zAzul] at (1.5,0) {$\ca{-2}{5}$};
+\end{tikzpicture}\par
+{\scriptsize Punto lleno: incluido. Punto vacío: excluido.}
+\end{concepto}
+
+\begin{concepto}{Operaciones con intervalos}
+Dibuja ambos en la misma recta: $\cap$ es lo \emph{común}; $\cup$ es \emph{todo} lo sombreado.
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Propiedades de las desigualdades}
+\formula{a<b\ \Rightarrow\ a+c<b+c}
+\formula{a<b,\ c>0\ \Rightarrow\ ac<bc}
+\formula{a<b,\ c<0\ \Rightarrow\ ac>bc}
+\formula{0<a<b\ \Rightarrow\ \tfrac1a>\tfrac1b}
+\end{concepto}
+
+\begin{concepto}{Media aritmética y geométrica}
+Para $a,b>0$:\quad
+\formula{\frac{a+b}{2}\geq\sqrt{ab}}
+La igualdad ocurre solo si $a=b$.
+\end{concepto}
+
+\begin{cuidado}
+Si $-2<x<3$, \emph{no} es cierto que $4<x^{2}<9$: como $x$ puede ser $0$, se tiene $0\leq x^{2}<9$.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · intervalos]{Si $A=\ca{-2}{5}$ y $B=\ac{1}{7}$, halla $A\cap B$ y $A\cup B$.}
+\paso{1}En la recta, $A$ va de $-2$ (incluido) a $5$ (excluido); $B$ de $1$ (excluido) a $7$ (incluido).
+\paso{2}Lo común: de $1$ a $5$, ambos excluidos.
+\paso{3}Todo: de $-2$ (incluido) a $7$ (incluido).
+\rpta{$\ab{1}{5}$;\ \ $\ce{-2}{7}$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · acotación]{Si $-1<x<4$, ¿entre qué valores está $x^{2}$?}
+\estrategia{el intervalo contiene al $0$: separar en dos casos.}
+\paso{1}Si $-1<x<0$: $0<x^{2}<1$.
+\paso{2}Si $0\leq x<4$: $0\leq x^{2}<16$.
+\paso{3}Unimos: $0\leq x^{2}<16$.
+\rpta{$x^{2}\in\ca{0}{16}$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Al multiplicar o dividir una desigualdad por un número \emph{negativo}, su sentido se invierte.
+Elevar al cuadrado solo conserva el sentido cuando ambos miembros son no negativos.}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{Escribe como intervalo $\{x\in\mathbb{R}:\ -3\leq x<4\}$.}
+\abierta{Si $A=\ce{-1}{6}$ y $B=\ab{2}{9}$, halla $A\cap B$.}
+\abierta{Con los intervalos del ejercicio 2, halla $A\cup B$.}
+\abierta{Resuelve $2x-5>3x+1$.}
+\abierta{Si $2<x<5$, ¿entre qué valores está $3x-1$?}
+\abierta{¿Cuántos enteros hay en $\ac{-2.5}{3}$?}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNI}{2}{¿Cuántos números enteros hay entre $-\sqrt{17}$ y $\sqrt{30}$?}
+  {\alt{a}{$9$} & \alt{b}{$11$} & \alt{c}{$12$} & \alt{d}{$10$} & \alt{e}{$8$}}
+\opcion{UNI}{2}{El conjunto solución de $3x-2<5x+4$ es:}
+  {\alt{a}{$\ab{-3}{+\infty}$} & \alt{b}{$\ab{-\infty}{-3}$} & \alt{c}{$\ab{3}{+\infty}$} & \alt{d}{$\ab{-\infty}{3}$} & \alt{e}{$\mathbb{R}$}}
+\opcion{UNI}{2}{$\ac{-\infty}{4}\cap\ab{1}{+\infty}$ es igual a:}
+  {\alt{a}{$\ab{1}{4}$} & \alt{b}{$\ce{1}{4}$} & \alt{c}{$\ca{1}{4}$} & \alt{d}{$\ac{1}{4}$} & \alt{e}{$\varnothing$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{Si $2<x<5$ y $1<y<3$, entonces $\tfrac{x}{y}$ pertenece a:}
+  {\alt{a}{$\ab{\tfrac{1}{3}}{5}$} & \alt{b}{$\ab{\tfrac{2}{3}}{5}$} & \alt{c}{$\ab{2}{5}$} & \alt{d}{$\ab{\tfrac{2}{3}}{3}$} & \alt{e}{$\ab{\tfrac{1}{5}}{2}$}}
+\opcion[3]{UNI}{3}{Si $a<b<0$, entonces se cumple:}
+  {\alt{a}{$a^{2}<ab<b^{2}$} & \alt{b}{$ab>a^{2}>b^{2}$} & \alt{c}{$a^{2}>ab>b^{2}$}\\[2pt] \alt{d}{$b^{2}>a^{2}>ab$} & \alt{e}{$a^{2}=b^{2}>ab$} &}
+\opcion{UNI}{3}{Resuelve $|2x-1|>|x+1|$.}
+  {\alt{a}{$0<x<2$} & \alt{b}{$x<0$ o $x>2$} & \alt{c}{$x>2$} & \alt{d}{$x<0$} & \alt{e}{$x\neq0$}}
+
+\begin{reto}
+Si $x>0$, ¿cuál es el menor valor que puede tomar $x+\dfrac{9}{x}$? ¿Para qué $x$ se alcanza?
+{\color{zCrema}\itshape Pista: aplica la desigualdad de las medias a $x$ y $\tfrac9x$.}
+\end{reto}
+
+\claves{\cl{1}{$\ca{-3}{4}$}\cl{2}{$\ac{2}{6}$}\cl{3}{$\ca{-1}{9}$}\cl{4}{$\ab{-\infty}{-6}$}\cl{5}{$\ab{5}{14}$}%
+\cl{6}{$6$}\cl{7}{D}\cl{8}{A}\cl{9}{D}\cl{10}{B}\cl{11}{C}\cl{12}{B}\cl{13}{$6$, en $x=3$}}
+\end{document}

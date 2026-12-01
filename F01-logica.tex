@@ -1,0 +1,122 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{01}{Lógica proposicional y cuantificadores}{Parte I · Lógica y conjuntos}
+  {Evaluar, simplificar y negar proposiciones usando tablas de verdad, leyes lógicas y cuantificadores.}
+
+\begin{document}
+\cabecera
+
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+\begin{multicols}{2}
+\begin{concepto}{Conectivos lógicos}
+Una \textbf{proposición} es un enunciado que es verdadero (V) o falso (F), pero no ambos.
+\begin{tabla}{>{\centering\arraybackslash}p{1.25cm}>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Símbolo} & \textbf{Es verdadera solo si\ldots}\\
+\midrule
+$\sim p$ & $p$ es falsa\\
+$p\wedge q$ & ambas son V\\
+$p\vee q$ & al menos una es V\\
+$p\veebar q$ & exactamente una es V\\
+$p\rightarrow q$ & no ocurre «V$\rightarrow$F»\\
+$p\leftrightarrow q$ & ambas tienen el mismo valor\\
+\bottomrule
+\end{tabla}
+\end{concepto}
+
+\begin{concepto}{Clasificación de fórmulas}
+\begin{puntos}
+\item \textbf{Tautología:} su matriz principal es toda V.
+\item \textbf{Contradicción:} su matriz principal es toda F.
+\item \textbf{Contingencia:} tiene V y F.
+\end{puntos}
+Con $n$ variables, la tabla tiene $2^{n}$ filas.
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Leyes que más se usan}
+\formula{p\rightarrow q\equiv\ \sim p\vee q}
+\formula{\sim(p\wedge q)\equiv\ \sim p\ \vee\sim q\qquad \sim(p\vee q)\equiv\ \sim p\ \wedge\sim q}
+\formula{p\wedge(p\vee q)\equiv p\qquad p\vee(p\wedge q)\equiv p}
+\formula{p\rightarrow q\equiv\ \sim q\rightarrow\sim p}
+\end{concepto}
+
+\begin{concepto}{Cuantificadores}
+\formula{\sim\bigl[\forall x:\ P(x)\bigr]\equiv\exists x:\ \sim P(x)}
+\formula{\sim\bigl[\exists x:\ P(x)\bigr]\equiv\forall x:\ \sim P(x)}
+\end{concepto}
+
+\begin{cuidado}
+«$p$ es \emph{necesario} para $q$» se escribe $q\rightarrow p$, no $p\rightarrow q$.
+«$p$ es \emph{suficiente} para $q$» sí es $p\rightarrow q$.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · tabla de verdad]{¿Es $\bigl[(p\rightarrow q)\wedge p\bigr]\rightarrow q$ una tautología?}
+\estrategia{dos variables: $2^{2}=4$ filas.}
+\paso{1}\begin{tabular}[t]{@{}cc|ccc@{}}
+$p$&$q$&$p\rightarrow q$&$(\ldots)\wedge p$&\textbf{Fórmula}\\\hline
+V&V&V&V&\textbf{V}\\ V&F&F&F&\textbf{V}\\ F&V&V&F&\textbf{V}\\ F&F&V&F&\textbf{V}
+\end{tabular}
+\paso{2}La matriz principal es VVVV.
+\rpta{Sí, es tautología}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · simplificación]{Simplifica $\ \sim(p\rightarrow q)\vee(p\wedge q)$.}
+\estrategia{convertir el condicional y negar con De Morgan.}
+\paso{1}$\sim(p\rightarrow q)\equiv\ \sim(\sim p\vee q)\equiv p\ \wedge\sim q$.
+\paso{2}Queda $(p\wedge\sim q)\vee(p\wedge q)$.
+\paso{3}Factorizamos $p$: $p\wedge(\sim q\vee q)$.
+\paso{4}$\sim q\vee q\equiv\mathrm{V}$ y $p\wedge\mathrm{V}\equiv p$.
+\rpta{$p$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Para simplificar, lleva todo a $\sim$, $\wedge$ y $\vee$; luego aplica De Morgan, absorción y
+las leyes del complemento ($p\vee\sim p\equiv\mathrm{V}$, $p\wedge\sim p\equiv\mathrm{F}$).}
+
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.45cm]
+\abierta{Si $p$ es V, $q$ es F y $r$ es V, halla el valor de verdad de $(p\wedge q)\rightarrow r$.}
+\abierta{Escribe la negación de: «Si llueve, entonces llevo paraguas».}
+\abierta{Simplifica $\ \sim(\sim p\wedge q)$.}
+\abierta{Si $p\rightarrow q$ es falsa, ¿qué valor tienen $p$ y $q$?}
+\abierta{Escribe la negación de $\ \forall x\in\mathbb{R}:\ x^{2}\geq 0$.}
+\abierta{¿Es $(p\wedge q)\rightarrow p$ una tautología? Justifica.}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNI}{2}{¿Cuál de las siguientes fórmulas es equivalente a $\sim(p\rightarrow\sim q)$?}
+  {\alt{a}{$p\vee q$} & \alt{b}{$\sim p\,\vee\sim q$} & \alt{c}{$p\wedge q$} & \alt{d}{$\sim p\wedge q$} & \alt{e}{$p\rightarrow q$}}
+\opcion{UNI}{2}{Simplifica $\mathcal{F}=\left[(p\wedge q)\rightarrow p\right]\wedge(q\,\vee\sim q)$.}
+  {\alt{a}{$p$} & \alt{b}{$q$} & \alt{c}{$\sim q$} & \alt{d}{$\mathrm{F}$} & \alt{e}{$\mathrm{V}$}}
+\opcion{UNI}{2}{Si $p\rightarrow(q\vee r)$ es falsa, halla el valor de $(p\,\wedge\sim q)\leftrightarrow(\sim r\rightarrow p)$.}
+  {\alt{a}{F} & \alt{b}{V} & \alt{c}{$p$} & \alt{d}{$\sim q$} & \alt{e}{indeterminado}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNI}{3}{Con $p$: «estudia» y $q$: «ingresa», la frase «es necesario que estudie para que ingrese» se formaliza como:}
+  {\alt{a}{$p\rightarrow q$} & \alt{b}{$p\wedge q$} & \alt{c}{$q\rightarrow p$} & \alt{d}{$p\leftrightarrow q$} & \alt{e}{$p\vee q$}}
+\opcion{UNI}{3}{Simplifica $\mathcal{F}=\;\sim\!\left[(p\,\wedge\sim q)\vee(\sim p\wedge q)\right]$.}
+  {\alt{a}{$p\veebar q$} & \alt{b}{$p\leftrightarrow q$} & \alt{c}{$p\wedge q$} & \alt{d}{$p\vee q$} & \alt{e}{$\sim p\vee q$}}
+\opcion[3]{UNI}{3}{¿Cuál es la negación de «$\exists x\in\mathbb{Z}:\;x^{2}=2$»?}
+  {\alt{a}{$\exists x\in\mathbb{Z}:\;x^{2}\neq 2$} & \alt{b}{$\forall x\in\mathbb{Z}:\;x^{2}<2$} & \alt{c}{$\forall x\in\mathbb{Z}:\;x^{2}=2$}\\[2pt] \alt{d}{$\exists x\in\mathbb{Z}:\;x^{2}>2$} & \alt{e}{$\forall x\in\mathbb{Z}:\;x^{2}\neq 2$} &}
+
+\begin{reto}
+¿Cuántos valores V tiene la matriz principal de $\bigl[(p\rightarrow q)\vee r\bigr]\leftrightarrow(p\,\wedge\sim r)$?
+{\color{zCrema}\itshape Pista: tres variables, ocho filas.}
+\end{reto}
+
+\claves{\cl{1}{V}\cl{2}{Llueve y no llevo paraguas}\cl{3}{$p\,\vee\sim q$}\cl{4}{$p$: V, $q$: F}%
+\cl{5}{$\exists x\in\mathbb{R}:\ x^{2}<0$}\cl{6}{Sí}\cl{7}{C}\cl{8}{E}\cl{9}{B}\cl{10}{C}\cl{11}{B}\cl{12}{E}\cl{13}{$1$}}
+\end{document}

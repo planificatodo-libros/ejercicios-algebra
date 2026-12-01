@@ -1,0 +1,132 @@
+\documentclass[10.5pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,mexico,es-noshorthands]{babel}
+\usepackage{cuestas-ficha}
+
+\ficha{22}{Valor absoluto}{Parte IV · Ecuaciones e inecuaciones}
+  {Resolver ecuaciones e inecuaciones con valor absoluto separando casos y controlando la condición de signo.}
+
+\begin{document}
+\cabecera
+
+% =============================================================================
+%  PÁGINA 1
+% =============================================================================
+\bloque{1}{LO ESENCIAL}{lo que necesitas antes de practicar}
+
+\begin{multicols}{2}
+\begin{concepto}{Definición}
+El valor absoluto mide la magnitud de un número sin atender a su signo:
+\formula{|a|=\begin{cases} a, & a\geq 0\\[1pt] -a, & a<0\end{cases}}
+\textbf{Lectura geométrica.} $|a-b|$ es la distancia entre $a$ y $b$ en la recta.
+Por ejemplo, $|x-3|<2$ son los puntos que distan de $3$ menos de $2$:\par\vspace{3pt}
+\centering
+\begin{tikzpicture}[x=0.62cm,y=0.5cm,font=\scriptsize]
+  \draw[-{Stealth[length=4pt]},zTexto!70] (-0.4,0) -- (6.6,0);
+  \foreach \t in {0,...,6} \draw[zTexto!60] (\t,0.1) -- (\t,-0.1) node[below=1pt,text=zTexto!80] {$\t$};
+  \draw[zRojo,line width=2pt] (1,0) -- (5,0);
+  \draw[zRojo,fill=white,line width=0.8pt] (1,0) circle (3.2pt) (5,0) circle (3.2pt);
+  \fill[zAzul] (3,0) circle (2.6pt);
+  \draw[decorate,decoration={brace,amplitude=4pt},zAzulOsc] (3,0.35) -- (5,0.35)
+     node[midway,above=4pt,text=zAzulOsc] {$2$};
+  \draw[decorate,decoration={brace,amplitude=4pt},zAzulOsc] (1,0.35) -- (3,0.35)
+     node[midway,above=4pt,text=zAzulOsc] {$2$};
+\end{tikzpicture}
+\end{concepto}
+
+\begin{concepto}{Propiedades}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\small}X>{\small}l@{}}
+No negatividad & $|a|\geq 0$;\ $|a|=0\Leftrightarrow a=0$\\
+Simetría & $|-a|=|a|$\\
+Producto y cociente & $|ab|=|a||b|$,\ \ $\left|\tfrac{a}{b}\right|=\tfrac{|a|}{|b|}$\\
+Cuadrado y raíz & $|a|^{2}=a^{2}$,\ \ $\sqrt{a^{2}}=|a|$\\
+Desig.\ triangular & $|a+b|\leq|a|+|b|$
+\end{tabularx}
+\end{concepto}
+
+\columnbreak
+
+\begin{concepto}{Ecuaciones}
+\textbf{Con un miembro libre.} Antes de separar casos, el otro miembro debe ser no negativo:
+\formula{|f|=g\iff g\geq 0\ \wedge\ \bigl(f=g\ \vee\ f=-g\bigr)}
+\textbf{Barras en ambos miembros.}
+\formula{|f|=|g|\iff f=g\ \vee\ f=-g}
+\end{concepto}
+
+\begin{concepto}{Inecuaciones \ (con $k>0$)}
+\formula{|f|<k\iff -k<f<k}
+\formula{|f|>k\iff f>k\ \vee\ f<-k}
+\formula{|f|\leq|g|\iff (f-g)(f+g)\leq 0}
+\end{concepto}
+
+\begin{cuidado}
+$|f|=-3$ \emph{no} tiene solución: un valor absoluto nunca es negativo.
+Del mismo modo, $|f|<-1$ da $\varnothing$ y $|f|>-1$ da $\mathbb{R}$.
+\end{cuidado}
+\end{multicols}
+
+\vspace{-4pt}
+\bloque{2}{APRENDE CON UN EJEMPLO}{dos problemas resueltos paso a paso}
+\begin{multicols}{2}
+\begin{ejemplo}[Ejemplo 1 · ecuación]{Resuelve $|2x-3|=x+3$.}
+\estrategia{el segundo miembro tiene $x$: primero la condición.}
+\paso{1}Condición: $x+3\geq 0\ \Rightarrow\ x\geq -3$.
+\paso{2}Primer caso: $2x-3=x+3\ \Rightarrow\ x=6$.
+\paso{3}Segundo caso: $2x-3=-(x+3)\ \Rightarrow\ 3x=0\ \Rightarrow\ x=0$.
+\paso{4}Ambos cumplen $x\geq-3$. Comprobación: $|9|=9$ y $|-3|=3$.
+\rpta{$\mathrm{CS}=\{0,\,6\}$}
+\end{ejemplo}
+
+\columnbreak
+
+\begin{ejemplo}[Ejemplo 2 · inecuación]{Resuelve $|2x-5|\leq 7$.}
+\estrategia{$k=7>0$: el valor absoluto se convierte en un «sándwich».}
+\paso{1}$-7\leq 2x-5\leq 7$.
+\paso{2}Sumamos $5$ a los tres miembros: $-2\leq 2x\leq 12$.
+\paso{3}Dividimos entre $2>0$ (el sentido no cambia): $-1\leq x\leq 6$.
+\paso{4}Son los $x$ cuya distancia a $\tfrac52$ es a lo más $\tfrac72$.
+\rpta{$\mathrm{CS}=\ce{-1}{6}$}
+\end{ejemplo}
+\end{multicols}
+
+\recuerda{Toda ecuación con barras se reduce a un par de ecuaciones sin barras; la condición de signo
+es lo que separa una respuesta correcta de una con soluciones extrañas.}
+\bloque{3}{PRACTICO}{resuelve en tu cuaderno o en el espacio indicado}
+
+\nivel{1}{Resuelve y escribe la respuesta.}
+\begin{abiertas}[1.55cm]
+\abierta{Calcula $\;|{-7}|+|3-10|-|{-2}|\cdot|4|$.}
+\abierta{Resuelve $\;|x-4|=6$.}
+\abierta{Resuelve $\;|3x+1|=-2$.}
+\abierta{Resuelve $\;|x+1|<4$ \ y expresa el resultado como intervalo.}
+\abierta{Resuelve $\;|2x-5|\geq 3$.}
+\abierta{Si $-2<x<1$, simplifica $\;E=|x+2|+|x-1|$.}
+\end{abiertas}
+
+\nivel{2}{Marca la alternativa correcta.}
+\opcion{UNI}{2}{El conjunto solución de $|2x-1|=5$ es:}
+  {\alt{a}{$\{3\}$} & \alt{b}{$\{-2\}$} & \alt{c}{$\{2,3\}$} & \alt{d}{$\{-2,3\}$} & \alt{e}{$\{-3,2\}$}}
+\opcion{UNI}{2}{El conjunto solución de $|x-1|<3$ es:}
+  {\alt{a}{$\ce{-2}{4}$} & \alt{b}{$\ab{-2}{4}$} & \alt{c}{$\ab{-4}{2}$} & \alt{d}{$\ab{-3}{3}$} & \alt{e}{$\ab{-\infty}{4}$}}
+\opcion{UNI}{2}{El conjunto solución de $|x-3|=2x$ es:}
+  {\alt{a}{$\{-3,1\}$} & \alt{b}{$\{-3\}$} & \alt{c}{$\{1\}$} & \alt{d}{$\{3\}$} & \alt{e}{$\varnothing$}}
+
+\nivel{3}{Problemas tipo examen de admisión.}
+\opcion{UNMSM}{3}{Resuelve $|x-1|=|2x+3|$ e indica el conjunto solución.}
+  {\alt{a}{$\{-4\}$} & \alt{b}{$\{-4,\,-\tfrac23\}$} & \alt{c}{$\{4,\,\tfrac23\}$} & \alt{d}{$\{-\tfrac23\}$} & \alt{e}{$\{-4,\,\tfrac23\}$}}
+\opcion{UNI}{3}{El valor mínimo de $|x-3|+|x+2|$ es:}
+  {\alt{a}{$1$} & \alt{b}{$3$} & \alt{c}{$6$} & \alt{d}{$5$} & \alt{e}{$0$}}
+\opcion{UNI}{3}{El conjunto solución de $\left|x^{2}-4\right|=3$ es:}
+  {\alt{a}{$\{-1,1\}$} & \alt{b}{$\{-\sqrt7,\sqrt7\}$} & \alt{c}{$\{1,7\}$} & \alt{d}{$\{-7,7\}$} & \alt{e}{$\{-\sqrt7,-1,1,\sqrt7\}$}}
+
+\begin{reto}
+¿Cuántos números \textbf{enteros} cumplen $|x-3|+|x+2|\leq 7$? \
+{\color{zCrema}\itshape Pista: interpreta cada barra como una distancia en la recta.}
+\end{reto}
+
+\claves{\cl{1}{$6$}\cl{2}{$\{-2,10\}$}\cl{3}{$\varnothing$}\cl{4}{$\ab{-5}{3}$}%
+\cl{5}{$\ac{-\infty}{1}\cup\ca{4}{+\infty}$}\cl{6}{$3$}\cl{7}{D}\cl{8}{B}\cl{9}{C}%
+\cl{10}{B}\cl{11}{D}\cl{12}{E}\cl{13}{$8$}}
+\end{document}
